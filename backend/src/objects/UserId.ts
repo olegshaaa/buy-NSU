@@ -14,12 +14,10 @@ export class UserId {
         return this.value;
     }
 
-    // Метод для сравнения двух ID
     public equals(other: UserId): boolean {
         return this.value == other.value;
     }
 
-    // Переопределяем toString, чтобы console.log выводил просто число
     public toString(): string {
         return String(this.value);
     }

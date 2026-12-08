@@ -1,7 +1,7 @@
-import { PhoneNumber } from './PhoneNumber';
-import { TelegramId } from './TelegramID';
-import { VkId } from './VkId';
-import { Email } from './Email';
+import { PhoneNumber } from './PhoneNumber.js';
+import { TelegramId } from './TelegramId.js';
+import { VkId } from './VkId.js';
+import { Email } from './Email.js';
 
 export class UserContacts {
     public phone: PhoneNumber | null;
@@ -64,10 +64,10 @@ export class UserContacts {
     public toString(): string {
         var str = '';
 
-        if(this.email)      { str += this.email.toString();     }
-        if(this.phone)      { str += this.phone.toString();     }
-        if(this.vk)         { str += this.vk.toString();        }
-        if(this.telegram)   { str += this.telegram.toString();  }
+        if(this.email)      { str += `Email: ${this.email.toString()}\n`; }
+        if(this.phone)      { str += `Phone: ${this.phone.toString()}\n`; }
+        if(this.vk)         { str += `Vk: ${this.vk.toString()}\n`;       }
+        if(this.telegram)   { str += `Tg: ${this.telegram.toString()}\n`; }
 
         return str;
     }

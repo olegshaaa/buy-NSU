@@ -14,6 +14,10 @@ export class LimitedArray<Type> {
     public getSize(): number {
         return this.elems.length;
     }
+
+    public getCapacity(): number {
+        return this.capacity;
+    }
     
     public getAll(): readonly Type[] {
         return this.elems;

@@ -3,14 +3,13 @@ import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
 // Ниже представлена схема заголовка таблицы пользователей
 /*
- * id INTEGER PRIMARY KEY AUTOINCREMENT | username TEXT NOT NULL UNIQUE | vk TEXT NOT NULL | passwordHash TEXT NOT NULL | phone TEXT | tg TEXT | email TEXT
+ * id INTEGER PRIMARY KEY AUTOINCREMENT | username TEXT NOT NULL UNIQUE | vk TEXT NOT NULL |  phone TEXT | tg TEXT | email TEXT
 */
 
 export const usersTable = sqliteTable('users', {
     id: integer('id').primaryKey({autoIncrement: true}),
     username: text('username').notNull().unique(),
     vk: text('vk').notNull(),
-    passwordHash: text('passwordHash').notNull(),
     phone: text('phone'),
     tg: text('tg'),
     email: text('email')
@@ -23,7 +22,7 @@ export const usersTable = sqliteTable('users', {
 
 export const adTable = sqliteTable('ads', {
     id: integer('id').primaryKey({autoIncrement: true}),
-    userId: integer('id').notNull().references(
+    userId: integer('userId').notNull().references(
         () => usersTable.id, {onDelete: 'cascade'}
     ),
     title: text('title').notNull(),

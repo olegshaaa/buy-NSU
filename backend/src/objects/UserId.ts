@@ -1,6 +1,4 @@
 export class UserId {
-    // readonly делает поле доступным только для чтения внутри класса.
-    // Мы не сможем изменить его после создания объекта.
     private readonly value: number;
 
     constructor(value: number) {

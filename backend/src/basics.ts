@@ -2,9 +2,12 @@
 // Установи tsx! : npm install -D tsx
 
 import { Ad } from './objects/Ad.js';
+import { Email } from './objects/Email.js';
+import { PhoneNumber } from './objects/PhoneNumber.js';
 import { User, PublicProfile } from './objects/User.js';
 import { UserContacts } from './objects/UserContacts.js';
 import { UserId } from './objects/UserId.js';
+import { VkId } from './objects/VkId.js';
 
 var ad = new Ad(0, 'Title', 1500, null, null, new Date());
 console.log(ad.id);
@@ -30,5 +33,11 @@ console.log(
     )
 );
 
-import {LimitedArray} from './objects/LimitedArray.js';
+// import { UserContacts } from './objects/UserContacts.js';
 
+console.log(new UserContacts(
+    new PhoneNumber('8 800 555-35 35'),
+    new Email('a.bokov1@g.nsu.ru'),
+    null,
+    new VkId('@abokov1'),
+).toString());

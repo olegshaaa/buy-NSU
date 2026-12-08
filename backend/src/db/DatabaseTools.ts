@@ -1,13 +1,23 @@
 // В этом модуле описаны основные функции - запросы к базе данных
 // Запросы работают с объектами из /src/objects
 
+<<<<<<< HEAD
 import { MainDB } from './MainDB.js'
 import * as schema from './schema/Index.js'
+=======
+import { myDB } from './Mydb.js'
+import * as schema from './TablesSchemes.js'
+import { and, eq } from 'drizzle-orm'
+>>>>>>> 40f6c9a (Удален Хэш-пароль из схемы таблицы пользователи. Убрана очень критическая ошибка (большая буква изменена на маленькую). Добавлен функционал DatabaseTools)
 import { drizzle } from 'drizzle-orm/better-sqlite3' 
 
 import { User } from '../objects/User.js'
 import { Ad } from '../objects/Ad.js'
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> 40f6c9a (Удален Хэш-пароль из схемы таблицы пользователи. Убрана очень критическая ошибка (большая буква изменена на маленькую). Добавлен функционал DatabaseTools)
 export class DatabaseTools {
     private mdb = drizzle(MainDB, { schema });
 

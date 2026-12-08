@@ -20,6 +20,7 @@ export class AppDatabase {
     }
 
     // Создаем таблицу пользователей
+    
     public initTables(): void {
         this.db.exec(`
             CREATE TABLE IF NOT EXISTS users (

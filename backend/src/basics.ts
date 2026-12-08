@@ -29,3 +29,6 @@ console.log(
         parseFormattedDate("05.12.2005 00:23:01")
     )
 );
+
+import {LimitedArray} from './objects/LimitedArray.js';
+

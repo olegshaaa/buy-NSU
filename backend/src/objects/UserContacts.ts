@@ -3,23 +3,45 @@ export class UserContacts {
     public email: string | null;
     public telegram: string | null;
     
-    constructor(phone: string | null, email: string | null, telegram: string | null) {
-        // Валидация телефона (простая проверка длины)
-        if (phone !== null && phone.length < 10) {
-            throw new Error("Некорректный номер телефона");
+    constructor(phone: string | null = null, email: string | null = null, telegram: string | null = null) {
+        if (phone !== null && !this.phoneIsCorrect(phone)) {
+            throw new Error(`UserContacts::constructor: Некорректный номер телефона: ${phone}`);
         }
 
-        // Валидация email (проверка на наличие @)
-        if (email !== null && !email.includes('@')) {
-            throw new Error("Некорректный email");
+        if (email !== null && !this.emailIsCorrect(email)) {
+            throw new Error(`UserContacts::constructor: Некорректный email: ${email}`);
         }
 
+        if (telegram !== null && !this.telegramIsCorrect(telegram)) {
+            throw new Error(`UserContacts::constructor: Некорректный telegram: ${telegram}`);
+        }
+        
         this.phone = phone;
         this.email = email;
         this.telegram = telegram;
     }
 
-    // Метод для получения основного способа связи
+    private phoneIsCorrect(phone: string): boolean {
+        if(phone.length < 10){
+            return false;
+        }
+        return true;
+    }
+
+    private emailIsCorrect(email: string): boolean {
+        if(!email.includes('@')){
+            return false;
+        }
+        return true;
+    }
+
+    private telegramIsCorrect(telegram: string): boolean {
+        if(!telegram.startsWith('@')){
+            return false;
+        }
+        return true;
+    }
+
     public getPrimaryContact(): string {
         if (this.phone) return `Тел: ${this.phone}`;
         if (this.email) return `Email: ${this.email}`;

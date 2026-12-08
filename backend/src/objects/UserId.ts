@@ -5,7 +5,7 @@ export class UserId {
 
     constructor(value: number) {
         if (!Number.isInteger(value) || value <= 0) {
-            throw new Error(`Некорректный ID: ${value}. ID должен быть целым положительным числом.`);
+            throw new Error(`UserId::constructor: Некорректный ID: ${value}. ID должен быть целым положительным числом.`);
         }
         this.value = value;
     }
@@ -16,7 +16,7 @@ export class UserId {
 
     // Метод для сравнения двух ID
     public equals(other: UserId): boolean {
-        return this.value === other.value;
+        return this.value == other.value;
     }
 
     // Переопределяем toString, чтобы console.log выводил просто число

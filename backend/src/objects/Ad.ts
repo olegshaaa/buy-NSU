@@ -1,23 +1,24 @@
-// src/models/Ad.ts
+export class Ad {
+    public readonly id: number;
+    public title: string;
+    public price: number;
+    public description: string | null;
+    public imagesUrl: string[] | null;
+    public createdAt: Date;
 
-// 1. Полная модель (аналог struct Ad в БД)
-export type Ad = {
-    id: number;
-    title: string;
-    price: number;
-    description: string;
-    imageUrl: string | null;
-    createdAt: string;
+    constructor(
+        id: number, 
+        title: string, 
+        price: number, 
+        description: string | null, 
+        imagesUrl: string[] | null, 
+        createdAt: Date
+    ){
+        this.id = id;
+        this.title = title;
+        this.price = price;
+        this.description = description;
+        this.imagesUrl = imagesUrl;
+        this.createdAt = createdAt;
+    }
 }
-
-// 2. DTO для создания (пользователь НЕ передает id и дату, они создаются на сервере)
-export type CreateAdDto = {
-    title: string;
-    price: number;
-    description?: string;    // ? означает, что поле необязательное
-    imageUrl?: string;
-}
-
-// 3. DTO для обновления (все поля необязательные, обновляем только то, что прислали)
-export type UpdateAdDto = Partial<CreateAdDto>; 
-// Partial<T> — это встроенная утилита TS, которая делает все поля типа T необязательными (?).

@@ -1,5 +1,5 @@
 import { PhoneNumber } from './PhoneNumber';
-import { TelegramId } from './TelegramID';
+import { TelegramId } from './TelegramId';
 import { VkId } from './VkId';
 import { Email } from './Email';
 

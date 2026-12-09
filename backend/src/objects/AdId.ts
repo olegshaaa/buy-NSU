@@ -1,22 +1,24 @@
-export class AdId {
-    private readonly value: number;
+import { Id } from "./Id";
 
+export class AdId extends Id{
     constructor(value: number) {
-        if (!Number.isInteger(value) || value <= 0) {
-            throw new Error(`AdId::constructor: Некорректный ID: ${value}. ID должен быть целым положительным числом.`);
+        try {
+            super(value);
         }
-        this.value = value;
+        catch {
+            throw new Error(`AdId::constructor: Возникла ошибка при конструировании базового класса new Id(${value})`);
+        }
     }
 
     public getValue(): number {
-        return this.value;
+        return super.getValue();
     }
 
     public equals(other: AdId): boolean {
-        return this.value == other.value;
+        return super.equals(other);
     }
 
     public toString(): string {
-        return String(this.value);
+        return super.toString();
     }
 }

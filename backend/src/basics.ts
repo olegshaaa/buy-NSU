@@ -10,6 +10,7 @@ import { TelegramId } from "./objects/TelegramId";
 import { User } from "./objects/User";
 import { UserContacts } from "./objects/UserContacts";
 import { UserId } from "./objects/UserId";
+import { Username } from "./objects/Username";
 import { VkId } from "./objects/VkId";
 
 // async - помечание, что функция будет выполняться асинхронно и возвращает промис
@@ -17,23 +18,15 @@ import { VkId } from "./objects/VkId";
 
 async function basics() {
     
+    var uRepo = new UserRepository();
 
-
-    var user = new User(
-        new UserId(),
-        'name3',
-        new UserContacts(
-            new VkId('@vkid'),
-            new PhoneNumber('8-800-555-35-35'),
-            new Email('test@test.ts'),
-            new TelegramId('@tgid')
-        ),
-        await new Password('test_password').hash()
+    console.log(
+        await (await uRepo.findByUsername(new Username('password_test')))?.verifyPassword(new Password('testPassword'))
     );
 
-    var uRepo = new UserRepository();
-    
-    user.id = await uRepo.createUserWithAutoId(user);
+    console.log(
+        await (await uRepo.findByUsername(new Username('password_test')))?.verifyPassword(new Password('wrongPassword'))
+    );
 
 } basics();
 

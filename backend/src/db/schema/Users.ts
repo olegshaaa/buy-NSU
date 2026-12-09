@@ -1,4 +1,4 @@
-import { relations } from 'drizzle-orm'
+import { relations, InferSelectModel } from 'drizzle-orm'
 import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
 import { ADS_TABLE } from './Ads';
@@ -32,3 +32,7 @@ export const USERS_REALTIONS = relations(USERS_TABLE,
         ADS_TABLE: many(ADS_TABLE)
     }),
 );
+
+// Вид строчки в таблице
+
+export type UserRow = InferSelectModel<typeof USERS_TABLE>;

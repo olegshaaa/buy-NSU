@@ -1,4 +1,3 @@
-// src/db/UserRepository.ts
 // Класс для работы с таблицей пользователей
 
 import { MainDB } from './MainDB.js';
@@ -36,9 +35,9 @@ export class UserRepository {
         );
 
         // Необязательные поля
-        if  (row.tg != undefined)       { user.contacts.telegram = new TelegramId(row.tg); }
-        if  (row.phone != undefined)    { user.contacts.phone = new PhoneNumber(row.phone); }
-        if  (row.email != undefined)    { user.contacts.email = new Email(row.email); }
+        if  (row.tg !== null)       { user.contacts.telegram = new TelegramId(row.tg); }
+        if  (row.phone !== null)    { user.contacts.phone = new PhoneNumber(row.phone); }
+        if  (row.email !== null)    { user.contacts.email = new Email(row.email); }
         
         return user;
     }
@@ -83,12 +82,12 @@ export class UserRepository {
                 throw new Error('UserRepository::createUserWothAutoId : Ошибка записи. Невозможно захватить ID : ' + createdRow);
             }
 
-            console.log(`UserRepository::createUser : Пользователь ${user.username} успешно создан, присвоен ID ${createdRow.id}`);
+            console.log(`UserRepository::createUserWothAutoId : Пользователь ${user.username} успешно создан, присвоен ID ${createdRow.id}`);
             
             return new UserId(createdRow.id); 
         } 
         catch (error) {
-            console.error(`UserRepository::createUser : Ошибка при создании пользователя ${user.username}: `, error);
+            console.error(`UserRepository::createUserWothAutoId : Ошибка при создании пользователя ${user.username}: `, error);
             throw error;
         }
     }

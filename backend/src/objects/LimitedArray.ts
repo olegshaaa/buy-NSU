@@ -1,6 +1,8 @@
+import { MySqlYearBuilder } from "drizzle-orm/mysql-core";
+
 export class LimitedArray<Type> {
     private elems: Type[];
-    private capacity: number;
+    private readonly capacity: number;
 
     constructor(capacity: number) {
         if(capacity <= 0){
@@ -27,12 +29,14 @@ export class LimitedArray<Type> {
         return this.elems.length == this.capacity;
     }
 
-    public push(item: Type) {
+    public push(item: Type): LimitedArray<Type> {
         if(this.getSize() >= this.capacity){
             throw new Error(`LimitedArray::push: Массив переполнен. Невозможно добавить объект`);
         }
         
         this.elems.push(item);
+
+        return this;
     }
     
     public pop() {
@@ -69,10 +73,18 @@ export class LimitedArray<Type> {
         if (index < 0 || index > this.elems.length) {
             throw new Error(`LimitedArray::insert: Индекс ${index} вне диапазона [0, ${this.elems.length}]`);
         }
-
+        
         this.elems.splice(index, 0, item);
         
         return true;
+    }
+    
+    public at(index: number): Type | undefined {
+        if(index < 0 || index >= this.capacity){
+            throw new Error(`LimitedArray::at: Индекс ${index} вне диапазона [0, ${this.elems.length}]`);
+        }
+
+        return this.elems[index];
     }
 
 }

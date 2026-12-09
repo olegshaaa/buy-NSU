@@ -1,4 +1,4 @@
-import { relations } from 'drizzle-orm'
+import { relations, InferSelectModel } from 'drizzle-orm'
 import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
 import { USERS_TABLE } from './Users';
@@ -18,7 +18,7 @@ export const ADS_TABLE = sqliteTable(
     'ads', 
     {
         id:             integer('id').primaryKey({autoIncrement: true}),
-        ownerId:        integer('id').notNull().references(
+        ownerId:        integer('ownerId').notNull().references(
             () => USERS_TABLE.id, {onDelete: 'cascade'}
         ),
         title:          text('title').notNull(),
@@ -44,3 +44,7 @@ export const ADS_RELATIONS = relations(ADS_TABLE,
         references: [USERS_TABLE.id],
     })
 }));
+
+// Вид строчки в таблице
+
+export type AdRow = InferSelectModel<typeof ADS_TABLE>;

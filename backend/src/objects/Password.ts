@@ -26,6 +26,6 @@ export class Password {
     }
 
     public toString(): string {
-        return 'Password(***)';
+        return this.value;
     }
 }

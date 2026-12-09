@@ -7,13 +7,13 @@ export class UserContacts {
     public phone: PhoneNumber | null;
     public email: Email | null;
     public telegram: TelegramId | null;
-    public vk: VkId | null;
+    public vk: VkId;
     
     constructor(
+        vk: VkId,
         phone: PhoneNumber | null = null, 
         email: Email | null = null, 
-        telegram: TelegramId | null = null, 
-        vk: VkId | null = null
+        telegram: TelegramId | null = null
     ) {
         this.phone = phone;
         this.email = email;
@@ -21,15 +21,14 @@ export class UserContacts {
         this.vk = vk;
     }
 
-    // Метод для проверки, есть ли хоть какой-то контакт
-    public isEmpty(): boolean {
-        return this.phone === null && this.email === null && this.telegram === null && this.vk == null;
-    }
-
     // Сравнение контактов
     public equals(other: UserContacts): boolean {
         var isEquals = true;
-
+        
+        // Обязательные поля
+        isEquals = isEquals && this.vk.equals(other.vk);
+        
+        // Необязательные поля
         if(this.phone && other.phone){
             isEquals = isEquals && this.phone.equals(other.phone);
         }
@@ -41,13 +40,6 @@ export class UserContacts {
             isEquals = isEquals && this.telegram.equals(other.telegram);
         }
         else if(this.telegram && !other.telegram || !this.telegram && other.telegram){
-            isEquals = false;
-        }
-
-        if(this.vk && other.vk){
-            isEquals = isEquals && this.vk.equals(other.vk);
-        }
-        else if(this.vk && !other.vk || !this.vk && other.vk){
             isEquals = false;
         }
 

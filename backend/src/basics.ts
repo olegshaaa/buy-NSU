@@ -1,19 +1,40 @@
 // Для запуска - в терминале cmd пиши : npx tsx backend/src/basics.ts
 // Установи tsx! : npm install -D tsx
 
+import { UserRepository } from "./db/UserRepository";
+import { Email } from "./objects/Email";
+import { Password } from "./objects/Password";
+import { PasswordHash } from "./objects/PasswordHash";
+import { PhoneNumber } from "./objects/PhoneNumber";
+import { TelegramId } from "./objects/TelegramId";
+import { User } from "./objects/User";
+import { UserContacts } from "./objects/UserContacts";
+import { UserId } from "./objects/UserId";
+import { VkId } from "./objects/VkId";
+
 // async - помечание, что функция будет выполняться асинхронно и возвращает промис
 // await - указание дождаться вычисления промиса, можно только использовать в async функциях
 
-import { Id } from "./objects/Id";
-import { UserId } from "./objects/UserId";
+async function basics() {
+    
 
-var userId1 = new UserId(0);
-var userId2 = new UserId(2);
 
-var id1 = new Id(0);
-var id2 = new Id(2);
+    var user = new User(
+        new UserId(),
+        'name3',
+        new UserContacts(
+            new VkId('@vkid'),
+            new PhoneNumber('8-800-555-35-35'),
+            new Email('test@test.ts'),
+            new TelegramId('@tgid')
+        ),
+        await new Password('test_password').hash()
+    );
 
-console.log(
-    userId1.equals(id1),
-    userId1.equals(id2)
-);
+    var uRepo = new UserRepository();
+    
+    user.id = await uRepo.createUserWithAutoId(user);
+
+} basics();
+
+

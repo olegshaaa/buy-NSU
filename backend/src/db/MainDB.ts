@@ -1,4 +1,4 @@
-// Для запуска - в терминале cmd пиши : npx tsx backend/src/db/Mydb.ts
+// Для запуска - в терминале cmd пиши : npx tsx backend/src/db/MainDB.ts
 
 // Ниже представлена инициализация главной базы данных проекта
 
@@ -13,12 +13,41 @@ const DBname: string = 'data.db';
 // recursive: true создаст все недостающие родительские папки
 if (!fileSystem.existsSync(pathToDB)) {
     fileSystem.mkdirSync(pathToDB, { recursive: true });
-    console.log('Mydb.ts : Папка data успешно создана.');
+    console.log('MainDB.ts : Папка data успешно создана.');
 } else {
-    console.log('Mydb.ts : Папка data уже существует.');
+    console.log('MainDB.ts : Папка data уже существует.');
 }
 
 export const MainDB = new Database(pathToDB + '/' + DBname);
 MainDB.pragma('foreign_keys = ON');
 
-console.log(`Mydb.ts : БД (${DBname}) успешно создан.`);
+console.log(`MainDB.ts : Объект MainDB (${DBname}) успешно инициализирован.`);
+
+// Создаём таблицы в MainDB 
+MainDB.exec(`
+    CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT NOT NULL UNIQUE,
+        vk TEXT NOT NULL,
+        passwordHash TEXT NOT NULL,
+        phone TEXT,
+        tg TEXT,
+        email TEXT
+        );
+`);
+console.log(`MainDB.ts : Таблица users успешно создана/уже существует в MainDB.`);
+
+MainDB.exec(`
+    CREATE TABLE IF NOT EXISTS ads (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL,
+        title TEXT NOT NULL,
+        price INTEGER NOT NULL,
+        description TEXT,
+        createdAt TEXT NOT NULL,
+        photo1 TEXT, photo2 TEXT, photo3 TEXT, photo4 TEXT, photo5 TEXT,
+        photo6 TEXT, photo7 TEXT, photo8 TEXT, photo9 TEXT, photo10 TEXT,
+        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+        );
+`);
+console.log(`MainDB.ts : Таблица ads успешно создана/уже существует в MainDB.`);

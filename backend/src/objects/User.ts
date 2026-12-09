@@ -4,12 +4,10 @@ import { UserContacts } from "./UserContacts";
 import { UserId } from "./UserId";
 
 export class PublicProfile {
-    public readonly id: UserId;
     public username: string;
     public contacts: UserContacts;
 
-    constructor(id: UserId, username: string, contacts: UserContacts) {
-        this.id = id;
+    constructor(username: string, contacts: UserContacts) {
         this.username = username;
         this.contacts = contacts;
     }
@@ -21,14 +19,15 @@ export class PublicProfile {
 
 // Ключевое слово extends означает наследование
 export class User extends PublicProfile {
+    public id: UserId; 
     public passwordHash: PasswordHash; 
 
     constructor(id: UserId, username: string, contacts: UserContacts, passwordHash: PasswordHash) {
         // super() вызывает конструктор родительского класса (PublicProfile).
         // Это ОБЯЗАТЕЛЬНО нужно сделать в самом начале!
-        super(id, username, contacts); 
+        super(username, contacts); 
         
-        this.contacts = contacts;
+        this.id = id;
         this.passwordHash = passwordHash;
     }
 

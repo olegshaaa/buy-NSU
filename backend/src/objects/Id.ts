@@ -1,7 +1,7 @@
 export class Id {
     private readonly value: number;
 
-    constructor(value: number) {
+    constructor(value: number = 0) {
         if (!Number.isInteger(value) || value < 0) {
             throw new Error(`Id::constructor: Некорректный ID: ${value}. ID должен быть целым неотрицательным числом.`);
         }

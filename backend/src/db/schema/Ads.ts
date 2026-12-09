@@ -18,7 +18,7 @@ export const ADS_TABLE = sqliteTable(
     'ads', 
     {
         id:             integer('id').primaryKey({autoIncrement: true}),
-        ownerId:         integer('id').notNull().references(
+        ownerId:        integer('id').notNull().references(
             () => USERS_TABLE.id, {onDelete: 'cascade'}
         ),
         title:          text('title').notNull(),

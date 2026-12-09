@@ -24,6 +24,6 @@ export class PasswordHash {
     }
 
     public toString(): string {
-        return 'PasswordHash(***)';
+        return this.value;
     }
 }

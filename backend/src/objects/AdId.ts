@@ -1,7 +1,7 @@
 import { Id } from "./Id";
 
 export class AdId extends Id{
-    constructor(value: number) {
+    constructor(value: number = 0) {
         try {
             super(value);
         }

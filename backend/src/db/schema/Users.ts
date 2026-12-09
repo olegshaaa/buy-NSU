@@ -19,8 +19,8 @@ export const USERS_TABLE = sqliteTable(
     {
         id:             integer('id').primaryKey({autoIncrement: true}),
         username:       text('username').notNull().unique(),
-        vk:             text('vk').notNull(),
         passwordHash:   text('passwordHash').notNull(),
+        vk:             text('vk').notNull(),
         phone:          text('phone'),
         tg:             text('tg'),
         email:          text('email')

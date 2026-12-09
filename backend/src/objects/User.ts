@@ -8,7 +8,7 @@ export class PublicProfile {
     public username: string;
     public contacts: UserContacts;
 
-    constructor(id: UserId, username: string, contacts: UserContacts = new UserContacts()) {
+    constructor(id: UserId, username: string, contacts: UserContacts) {
         this.id = id;
         this.username = username;
         this.contacts = contacts;
@@ -21,7 +21,7 @@ export class PublicProfile {
 
 // Ключевое слово extends означает наследование
 export class User extends PublicProfile {
-    private passwordHash: PasswordHash; 
+    public passwordHash: PasswordHash; 
 
     constructor(id: UserId, username: string, contacts: UserContacts, passwordHash: PasswordHash) {
         // super() вызывает конструктор родительского класса (PublicProfile).

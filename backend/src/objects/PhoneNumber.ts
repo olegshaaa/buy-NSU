@@ -2,16 +2,16 @@ export class PhoneNumber {
     private readonly value: string;
 
     constructor(value: string) {
-        value = this.formate_string(value);
+        value = this.cutString(value);
         
         if(value.length != 11){
-            throw new Error(`PhoneNumber::constructor: Невозмжно создать телефон данного формаьа: ${value}, ожидается формат 8XXXXXXXXXX`);
+            throw new Error(`PhoneNumber::constructor: Невозмжно создать телефон данного формата: ${value}, ожидается формат 8XXXXXXXXXX`);
         }
         
         this.value = value;
     }
     
-    private formate_string(str: string): string {
+    private cutString(str: string): string {
         str = str.replaceAll('-', '');
         str = str.replaceAll(' ', '');
 

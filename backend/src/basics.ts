@@ -1,46 +1,73 @@
 // Для запуска - в терминале cmd пиши : npx tsx backend/src/basics.ts
 // Установи tsx! : npm install -D tsx
 
-import { Ad } from './objects/Ad.js';
-import { AdId } from './objects/AdId.js';
-import { Email } from './objects/Email.js';
-import { Image } from './objects/Image.js';
-import { LimitedArray } from './objects/LimitedArray.js';
-import { PhoneNumber } from './objects/PhoneNumber.js';
-import { User, PublicProfile } from './objects/User.js';
-import { UserContacts } from './objects/UserContacts.js';
-import { UserId } from './objects/UserId.js';
-import { VkId } from './objects/VkId.js';
+import { AdRepository } from "./db/AdRepository";
+import { Ad } from "./objects/Ad";
+import { AdDescription } from "./objects/AdDescription";
+import { AdId } from "./objects/AdId";
+import { AdTitle } from "./objects/AdTitle";
+import { Image } from "./objects/Image";
+import { LimitedArray } from "./objects/LimitedArray";
+import { Price } from "./objects/Price";
+import { UserId } from "./objects/UserId";
+import { DateUtils } from "./utils/DateUtils";
+import { User } from "./objects/User";
+import { UserContacts } from "./objects/UserContacts";
+import { VkId } from "./objects/VkId";
+import { PhoneNumber } from "./objects/PhoneNumber";
+import { Username } from "./objects/Username";
+import { Password } from "./objects/Password";
+import { UserRepository } from "./db/UserRepository";
+import { LOGGER } from "./logger";
 
-var ad = new Ad(new AdId(0), new UserId(0), 'Title', 1500, null, new LimitedArray<Image>(10), new Date());
-console.log(ad.id);
-console.log(ad.title);
-ad.title = 'Test';
-console.log(ad.title);
+// async - помечание, что функция будет выполняться асинхронно и возвращает промис
+// await - указание дождаться вычисления промиса, можно только использовать в async функциях
 
-var id = new UserId(10);
+async function basics() {
 
-import { getFormattedDate, getNowFormattedDate, parseFormattedDate } from './utils/DateUtils.js';
+    var ad = new Ad(
+        new AdId(5),
+        new UserId(0),
+        new AdTitle('Палочка выручалочка'),
+        new Price(42),
+        new AdDescription('Чего? Какая ещё палка?'),
+        new LimitedArray<Image>(10).push(new Image('uploads/test.png')),
+        new Date()
+    );
 
-console.log(
-    getNowFormattedDate()
-);
+    var randUser = new User(
+        new UserId(0),
+        new Username('runew2'),
+        new UserContacts(
+            new VkId('@rvk')
+        ),
+        await new Password('rand_password').hash()
+    );
 
-console.log(
-    getFormattedDate(new Date(2005, 11, 5))
-);
+    const admin = new User(
+        new UserId(0),
+        new Username('Admin'),
+        new UserContacts(
+            new VkId('@vk_admin'),
+            new PhoneNumber('+7-800 55 5-35 -  35'),
+            null, null
+        ),
+        await new Password('admin1234').hash()
+    );
 
-console.log(
-    getFormattedDate(
-        parseFormattedDate("05.12.2005 00:23:01")
-    )
-);
+    try { await UserRepository.createUser(admin); }
+    catch {}
 
-// import { UserContacts } from './objects/UserContacts.js';
+    randUser.id = await UserRepository.createUserWithAutoId(randUser);
 
-console.log(new UserContacts(
-    new PhoneNumber('8 800 555-35 35'),
-    new Email('a.bokov1@g.nsu.ru'),
-    null,
-    new VkId('@abokov1'),
-).toString());
+    try { await AdRepository.createAd(ad); }
+    catch {
+        LOGGER.warn('basics : Объявление уже было создано, создаём дубликат');
+
+        ad.description = new AdDescription('Дубликат объявления');
+        ad.id = await AdRepository.createAdWithAutoId(ad);
+    }
+
+} basics();
+
+

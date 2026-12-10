@@ -1,43 +1,29 @@
-// import bcrypt from 'bcryptjs';
+// src/objects/PasswordHash.ts
+import bcrypt from 'bcryptjs';
+import { Password } from './Password';
 
-// // Количество раундов хеширования (cost factor).
-// // Чем больше число, тем медленнее хеширование (и тем сложнее брутфорс).
-// const SALT_ROUNDS = 10;
+export class PasswordHash {
+    private readonly value: string;
 
-// export async function hashPassword(password: string): Promise<string> {
-//     // bcryptjs сам генерирует соль и добавляет её в хеш
-//     const hash = await bcrypt.hash(password, SALT_ROUNDS);
-//     return hash;
-// }
+    public constructor(value: string) {
+        // Простая проверка, что это похоже на bcrypt хеш
+        if (!value.startsWith('$2')) {
+            throw new Error('PasswordHash::constructor: Некорректный формат хеша пароля');
+        }
 
-// // Проверка пароля (возвращает Promise<boolean>)
-// export async function verifyPassword(password: string, hash: string): Promise<boolean> {
-//     // bcryptjs извлекает соль из хеша автоматически
-//     const isMatch = await bcrypt.compare(password, hash);
-//     return isMatch;
-// }
+        this.value = value;
+    }
 
-// class PasswordHash {
-//     private readonly SALT_ROUNDS = 10;
+    // Главный метод — проверка пароля
+    public async verify(password: Password): Promise<boolean> {
+        return bcrypt.compare(password.getValue(), this.value);
+    }
 
-//     private readonly hash: Promise<string>;
+    public getValue(): string {
+        return this.value;
+    }
 
-//     constructor(password: string){
-//         this.hash = this.getHash(password);
-//     }
-
-//     private async getHash(str: string): Promise<string> {
-//         const hash = await bcrypt.hash(str, SALT_ROUNDS);
-//         return hash;
-//     }
-
-//     public async verifyPassword(password: string, hash: string): Promise<boolean> {
-//         const isMatch = await bcrypt.compare(password, hash);
-//         return isMatch;
-//     }
-
-//     public toString(): string {
-//         return this.hash.finally();
-//     }
-
-// }
+    public toString(): string {
+        return this.value;
+    }
+}

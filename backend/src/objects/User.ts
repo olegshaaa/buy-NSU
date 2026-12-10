@@ -1,13 +1,14 @@
+import { Password } from "./Password";
+import { PasswordHash } from "./PasswordHash";
 import { UserContacts } from "./UserContacts";
 import { UserId } from "./UserId";
+import { Username } from "./Username";
 
 export class PublicProfile {
-    public readonly id: UserId;
-    public username: string;
+    public username: Username;
     public contacts: UserContacts;
 
-    constructor(id: UserId, username: string, contacts: UserContacts = new UserContacts()) {
-        this.id = id;
+    constructor(username: Username, contacts: UserContacts) {
         this.username = username;
         this.contacts = contacts;
     }
@@ -19,20 +20,19 @@ export class PublicProfile {
 
 // Ключевое слово extends означает наследование
 export class User extends PublicProfile {
-    private passwordHash: string; 
+    public id: UserId; 
+    public passwordHash: PasswordHash; 
 
-    constructor(id: UserId, username: string, contacts: UserContacts, passwordHash: string) {
+    constructor(id: UserId, username: Username, contacts: UserContacts, passwordHash: PasswordHash) {
         // super() вызывает конструктор родительского класса (PublicProfile).
         // Это ОБЯЗАТЕЛЬНО нужно сделать в самом начале!
-        super(id, username, contacts); 
+        super(username, contacts); 
         
-        this.contacts = contacts;
+        this.id = id;
         this.passwordHash = passwordHash;
     }
 
-    // Метод для проверки пароля (в реальном проекте здесь будет bcrypt)
-    public verifyPassword(password: string): boolean {
-        // Для примера просто сравниваем строки
-        return this.passwordHash == password; 
+    public async verifyPassword(password: Password): Promise<boolean> {
+        return (this.passwordHash.verify(password));
     }
 }

@@ -37,7 +37,7 @@ async function basics() {
 
     var randUser = new User(
         new UserId(0),
-        new Username('ru'),
+        new Username('runew2'),
         new UserContacts(
             new VkId('@rvk')
         ),

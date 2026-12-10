@@ -16,6 +16,7 @@ import { LimitedArray } from '../objects/LimitedArray.js';
 import { DateUtils } from '../utils/DateUtils.js'; 
 import { Image } from '../objects/Image.js';
 import { AdDescription } from '../objects/AdDescription.js';
+import { TypeUtils } from '../utils/TypeUtils.js';
 
 export class AdRepository {
     private static db = drizzle(MainDB, { schema });
@@ -91,16 +92,21 @@ export class AdRepository {
 
     public static async createAdWithAutoId(ad: Ad): Promise<AdId> {
         try {
+            const rowWithoutId = TypeUtils.omit(
+                AdRepository.adToRow(ad),
+                'id'
+            );
+
             const [createdRow] = await AdRepository.db
                 .insert(schema.ADS_TABLE)
-                .values(AdRepository.adToRow(ad))
+                .values(rowWithoutId)
                 .returning();
             
             if(createdRow?.id == undefined){
                 throw new Error('AdRepository::createAdWithAutoId : Ошибка записи. Невозможно захватить ID : ' + createdRow);
             }
 
-            LOGGER.info(`AdRepository::createAdWithAutoId : Объявление ${ad.id.toString()} успешно создано, присвоен ID ${createdRow.id}`);
+            LOGGER.info(`AdRepository::createAdWithAutoId : Объявление успешно создано, присвоен ID ${createdRow.id}`);
             
             return new AdId(createdRow.id); 
         } 

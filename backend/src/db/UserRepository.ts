@@ -16,6 +16,7 @@ import { PhoneNumber } from '../objects/PhoneNumber.js';
 import { TelegramId } from '../objects/TelegramId.js';
 import { PasswordHash } from '../objects/PasswordHash.js';
 import { Username } from '../objects/Username.js';
+import { TypeUtils } from '../utils/TypeUtils.js';
 
 export class UserRepository {
     private static db = drizzle(MainDB, { schema });
@@ -80,9 +81,14 @@ export class UserRepository {
 
     public static async createUserWithAutoId(user: User): Promise<UserId> {
         try {
+            const rowWithoutId = TypeUtils.omit(
+                UserRepository.userToRow(user),
+                'id'
+            );
+
             const [createdRow] = await UserRepository.db
                 .insert(schema.USERS_TABLE)
-                .values(UserRepository.userToRow(user))
+                .values(rowWithoutId)
                 .returning();
             
             if(createdRow?.id == undefined){

@@ -17,7 +17,7 @@ export const usersTable = sqliteTable('users', {
 
 // Ниже представлена схема таблицы объявлений
 /*
- * id INTEGER PRIMARY KEY | userId INTEGER NOT NULL | title TEXT NOT NULL (100) | price INTEGER NOT NULL | description TEXT (500) | cratedAt TEXT NOT NULL (25) | photo1 TEXT (100) | ... | photo10 TEXT (100)
+ * id INTEGER PRIMARY KEY | userId INTEGER NOT NULL | title TEXT NOT NULL (100) | price INTEGER NOT NULL | description TEXT (500) | status TEXT NOT NULL | cratedAt TEXT NOT NULL (25) | photo1 TEXT (100) | ... | photo10 TEXT (100)
 */
 
 export const adTable = sqliteTable('ads', {
@@ -25,12 +25,13 @@ export const adTable = sqliteTable('ads', {
     userId: integer('userId').notNull().references(
         () => usersTable.id, {onDelete: 'cascade'}
     ),
-    title: text('title').notNull(),
-    price: integer('price').notNull(),
-    description: text('description'),
-    createdAt: text('createdAt').notNull(),
-    photo1: text('photo1'),
-    photo2: text('photo2'),
+    title: text('title').notNull(), // Заголовок (название)
+    price: integer('price').notNull(), // Цена
+    description: text('description'), // описание товара
+    status: text('status').notNull(), // Статус объявление (предполагается наличие таких: Активно, Продано, Архивировано)
+    createdAt: text('createdAt').notNull(), // Дата создания есть строка формата "dd.mm.yy hh:mm:ss"
+    photo1: text('photo1'), // Путь к фотографии
+    photo2: text('photo2'), 
     photo3: text('photo3'),
     photo4: text('photo4'),
     photo5: text('photo5'),

@@ -10,6 +10,31 @@ import { User } from '../objects/User.js'
 import { Ad } from '../objects/Ad.js'
 
 
+// Типовые запросы к базе:
+/*
+* 
+* Получение информации о пользователе по его username
+* Удаление пользователя со всеми связанными объявлениями (тоже owner)
+* Создание нового пользователя 
+* Изменение данных в профиле пользователя (только owner)
+* 
+* Получение информации обо всем объявлении по названию (доступ у всех)
+* Удаление объявления (доступ только owner)
+* Создание новго объявления
+* Изменение данных в объявлении (только owner)
+* 
+* 
+* 
+* class AbstractDB {
+*   private db;
+*   public create(Object): void
+*   public delete(name): void
+*   public update(oldName, newObject): void
+*   public find(name): Object
+* }
+*/
+
+
 export class DatabaseTools {
     private mdb = drizzle(myDB, { schema });
 

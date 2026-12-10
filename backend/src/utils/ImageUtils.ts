@@ -2,7 +2,7 @@ import { ImageFormat } from '../objects/ImageFormat.js';
 
 export class ImageUtils {
 
-    determineFormat(path: string): ImageFormat {
+    public static determineFormat(path: string): ImageFormat {
         if( path.endsWith('.jpg') )         { return ImageFormat.JPG; }
         else if( path.endsWith('.png') )    { return ImageFormat.PNG; }
         else if( path.endsWith('.gif') )    { return ImageFormat.GIF; }
@@ -11,7 +11,7 @@ export class ImageUtils {
         throw new Error(`determineImageFormat: Неизвестный формат картинки: ${path}`);
     }
     
-    isHttpRequest(path: string): boolean {
+    public static isHttpRequest(path: string): boolean {
         if( 
             path.startsWith('https://') ||
             path.startsWith('http://')

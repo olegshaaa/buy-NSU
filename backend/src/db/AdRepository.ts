@@ -15,14 +15,12 @@ import { DateUtils } from '../utils/DateUtils.js';
 import { Image } from '../objects/Image.js';
 import { AdDescription } from '../objects/AdDescription.js';
 
-var dateUtils = new DateUtils();
-
 export class AdRepository {
-    private db = drizzle(MainDB, { schema });
+    private static db = drizzle(MainDB, { schema });
 
     //
 
-    private async rowToAd(row: schema.AdRow): Promise<Ad> {
+    private static async rowToAd(row: schema.AdRow): Promise<Ad> {
         // Обязательные поля
         var ad = new Ad(
             new AdId(row.id),
@@ -31,7 +29,7 @@ export class AdRepository {
             new Price(row.price),
             null,
             new LimitedArray<Image>(AD_MAX_IMAGES_NUMBER),
-            dateUtils.parseFormatted(row.createdAt)
+            DateUtils.parseFormatted(row.createdAt)
         );
 
         // Необязательные поля
@@ -51,7 +49,7 @@ export class AdRepository {
         return ad;
     }
     
-    private adToRow(ad: Ad): schema.AdRow
+    private static adToRow(ad: Ad): schema.AdRow
     {
         return {
             id:             ad.id.getValue(),
@@ -59,7 +57,7 @@ export class AdRepository {
             title:          ad.title.toString(),
             price:          ad.price.getValue(),
             description:    ad.description?.toString() || null,
-            createdAt:      dateUtils.getFormatted(ad.createdAt),
+            createdAt:      DateUtils.getFormatted(ad.createdAt),
             photo1:         ad.imagesUrl.at(0)?.toString() || null,
             photo2:         ad.imagesUrl.at(1)?.toString() || null,
             photo3:         ad.imagesUrl.at(2)?.toString() || null,
@@ -75,9 +73,9 @@ export class AdRepository {
 
     //
 
-    public async createAd(ad: Ad): Promise<void> {
+    public static async createAd(ad: Ad): Promise<void> {
         try {
-            await this.db
+            await AdRepository.db
                 .insert(schema.ADS_TABLE)
                 .values(this.adToRow(ad));
             
@@ -89,11 +87,11 @@ export class AdRepository {
         }
     }
 
-    public async createAdWithAutoId(ad: Ad): Promise<AdId> {
+    public static async createAdWithAutoId(ad: Ad): Promise<AdId> {
         try {
-            const [createdRow] = await this.db
+            const [createdRow] = await AdRepository.db
                 .insert(schema.ADS_TABLE)
-                .values(this.adToRow(ad))
+                .values(AdRepository.adToRow(ad))
                 .returning();
             
             if(createdRow?.id == undefined){
@@ -110,9 +108,9 @@ export class AdRepository {
         }
     }
 
-    public async findById(id: AdId): Promise<Ad | null> {
+    public static async findById(id: AdId): Promise<Ad | null> {
         try {
-            const row = await this.db
+            const row = await AdRepository.db
                 .select()
                 .from(schema.ADS_TABLE)
                 .where(eq(schema.ADS_TABLE.id, id.getValue()))
@@ -124,7 +122,7 @@ export class AdRepository {
             }
             
             console.log(`AdRepository::findById : Объявление с ID #${id.toString()} найдено`);
-            return this.rowToAd(row);
+            return AdRepository.rowToAd(row);
         } 
         catch (error) {
             console.error(`AdRepository::findById : Ошибка при поиске объявления по ID #${id.toString()} :`, error);
@@ -132,7 +130,7 @@ export class AdRepository {
         }
     }
 
-    public async updateAd(
+    public static async updateAd(
         id: AdId, 
         updates: Partial<schema.AdRow>
     ): Promise<void> 
@@ -142,7 +140,7 @@ export class AdRepository {
                 throw new Error('AdRepository::updateAd : Невозможно изменить ID объявления');
             }
 
-            await this.db
+            await AdRepository.db
                 .update(schema.ADS_TABLE)
                 .set(updates)
                 .where(eq(schema.ADS_TABLE.id, id.getValue()));
@@ -155,9 +153,9 @@ export class AdRepository {
         }
     }
 
-    public async deleteAd(id: AdId): Promise<void> {
+    public static async deleteAd(id: AdId): Promise<void> {
         try {
-            await this.db
+            await AdRepository.db
                 .delete(schema.ADS_TABLE)
                 .where(eq(schema.ADS_TABLE.id, id.getValue()));
 

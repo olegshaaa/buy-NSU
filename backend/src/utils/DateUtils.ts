@@ -1,32 +1,33 @@
-function padZero(num: number): string {
-    if(num<10){
-        return `0${num}`;
-    }
-
-    return String(num);
-}
 
 
 
 export class DateUtils {
     
-    getNowFormatted(): string {
-        return this.getFormatted(new Date());
+    private static padZero(num: number): string {
+        if(num<10){
+            return `0${num}`;
+        }
+    
+        return String(num);
     }
     
-    getFormatted(date: Date): string {
-        const day = padZero(date.getDate());
-        const month = padZero(date.getMonth() + 1);
+    public static getNowFormatted(): string {
+        return DateUtils.getFormatted(new Date());
+    }
+    
+    public static getFormatted(date: Date): string {
+        const day = DateUtils.padZero(date.getDate());
+        const month = DateUtils.padZero(date.getMonth() + 1);
         const year = date.getFullYear();
         
-        const hours = padZero(date.getHours());
-        const minutes = padZero(date.getMinutes());
-        const seconds = padZero(date.getSeconds());
+        const hours = DateUtils.padZero(date.getHours());
+        const minutes = DateUtils.padZero(date.getMinutes());
+        const seconds = DateUtils.padZero(date.getSeconds());
     
         return `${day}.${month}.${year} ${hours}:${minutes}:${seconds}`;
     }
     
-    parseFormatted(formattedDate: string): Date {
+    public static parseFormatted(formattedDate: string): Date {
         // Регулярное выражение для проверки формата
         // \d{2} означает "ровно две цифры". Скобки () создают "группы захвата".
         const regex = /^(\d{2})\.(\d{2})\.(\d{4}) (\d{2}):(\d{2}):(\d{2})$/;

@@ -16,11 +16,11 @@ import { PasswordHash } from '../objects/PasswordHash.js';
 import { Username } from '../objects/Username.js';
 
 export class UserRepository {
-    private db = drizzle(MainDB, { schema });
+    private static db = drizzle(MainDB, { schema });
 
     //
 
-    private async rowToUser(row: schema.UserRow): Promise<User> {
+    private static async rowToUser(row: schema.UserRow): Promise<User> {
         // Обязательные поля
         var user = new User(
             new UserId(row.id),
@@ -42,7 +42,7 @@ export class UserRepository {
         return user;
     }
     
-    private userToRow(user: User): schema.UserRow
+    private static userToRow(user: User): schema.UserRow
     {
         return {
             id:             user.id.getValue(),
@@ -57,11 +57,11 @@ export class UserRepository {
 
     //
 
-    public async createUser(user: User): Promise<void> {
+    public static async createUser(user: User): Promise<void> {
         try {
-            await this.db
+            await UserRepository.db
                 .insert(schema.USERS_TABLE)
-                .values(this.userToRow(user));
+                .values(UserRepository.userToRow(user));
             
             console.log(`UserRepository::createUser : Пользователь ${user.username} успешно создан`);
         } 
@@ -71,11 +71,11 @@ export class UserRepository {
         }
     }
 
-    public async createUserWithAutoId(user: User): Promise<UserId> {
+    public static async createUserWithAutoId(user: User): Promise<UserId> {
         try {
-            const [createdRow] = await this.db
+            const [createdRow] = await UserRepository.db
                 .insert(schema.USERS_TABLE)
-                .values(this.userToRow(user))
+                .values(UserRepository.userToRow(user))
                 .returning();
             
             if(createdRow?.id == undefined){
@@ -92,9 +92,9 @@ export class UserRepository {
         }
     }
 
-    public async findById(id: UserId): Promise<User | null> {
+    public static async findById(id: UserId): Promise<User | null> {
         try {
-            const row = await this.db
+            const row = await UserRepository.db
                 .select()
                 .from(schema.USERS_TABLE)
                 .where(eq(schema.USERS_TABLE.id, id.getValue()))
@@ -106,7 +106,7 @@ export class UserRepository {
             }
             
             console.log(`UserRepository::findById : Пользователь с ID #${id.toString()} найден`);
-            return this.rowToUser(row);
+            return UserRepository.rowToUser(row);
         } 
         catch (error) {
             console.error(`UserRepository::findById : Ошибка при поиске пользователя по ID #${id.toString()} :`, error);
@@ -114,9 +114,9 @@ export class UserRepository {
         }
     }
 
-    public async findByUsername(username: Username): Promise<User | null> {
+    public static async findByUsername(username: Username): Promise<User | null> {
         try {
-            const row = await this.db
+            const row = await UserRepository.db
                 .select()
                 .from(schema.USERS_TABLE)
                 .where(eq(schema.USERS_TABLE.username, username.toString()))
@@ -128,7 +128,7 @@ export class UserRepository {
             }
             
             console.log(`UserRepository::findByUsername : Пользователь ${username.toString()} найден`);
-            return this.rowToUser(row);
+            return UserRepository.rowToUser(row);
         } 
         catch (error) {
             console.error('UserRepository::findByUsername : Ошибка при поиске пользователя по username:', error);
@@ -136,7 +136,7 @@ export class UserRepository {
         }
     }
 
-    public async updateUser(
+    public static async updateUser(
         id: UserId, 
         updates: Partial<schema.UserRow>
     ): Promise<void> 
@@ -146,7 +146,7 @@ export class UserRepository {
                 throw new Error('UserRepository::updateUser : Невозможно изменить ID пользователя');
             }
 
-            await this.db
+            await UserRepository.db
                 .update(schema.USERS_TABLE)
                 .set(updates)
                 .where(eq(schema.USERS_TABLE.id, id.getValue()));
@@ -159,9 +159,9 @@ export class UserRepository {
         }
     }
 
-    public async deleteUser(id: UserId): Promise<void> {
+    public static async deleteUser(id: UserId): Promise<void> {
         try {
-            await this.db
+            await UserRepository.db
                 .delete(schema.USERS_TABLE)
                 .where(eq(schema.USERS_TABLE.id, id.getValue()));
 

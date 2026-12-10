@@ -23,10 +23,6 @@ import { UserRepository } from "./db/UserRepository";
 // await - указание дождаться вычисления промиса, можно только использовать в async функциях
 
 async function basics() {
-    
-    const adRepo = new AdRepository();
-    const usRepo = new UserRepository();
-    const dateUtils = new DateUtils();
 
     var ad = new Ad(
         new AdId(5),
@@ -49,10 +45,10 @@ async function basics() {
         await new Password('admin1234').hash()
     );
 
-    try { await usRepo.createUser(admin); }
+    try { await UserRepository.createUser(admin); }
     catch {} 
 
-    adRepo.createAd(ad);
+    AdRepository.createAd(ad);
 
 } basics();
 

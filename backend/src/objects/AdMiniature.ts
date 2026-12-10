@@ -1,17 +1,19 @@
 import { Ad } from './Ad.js'; 
 import { Image } from './Image.js';
 import { AdId } from './AdId.js';
+import { AdTitle } from './AdTitle.js';
+import { Price } from './Price.js';
 
 export class AdMiniature {
     public readonly id: AdId;
-    public title: string;
-    public price: number;
+    public title: AdTitle;
+    public price: Price;
     public imageUrl: Image | null;
 
     constructor(
         id: AdId,
-        title: string, 
-        price: number,
+        title: AdTitle, 
+        price: Price,
         imageUrl: Image | null
     ){
         this.id = id;

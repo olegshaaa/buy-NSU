@@ -1,3 +1,5 @@
+// !!! ПРИ ЛЮБОМ ИЗМЕНЕНИИ СХЕМЫ НЕ ЗАБЫТЬ ОБНОВИТЬ MainDB.ts !!!
+
 import { relations, InferSelectModel } from 'drizzle-orm'
 import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 

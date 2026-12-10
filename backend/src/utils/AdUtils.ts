@@ -4,7 +4,7 @@ import { Image } from "../objects/Image";
 
 export class AdUtils {
 
-    makeMiniature(ad: Ad): AdMiniature {
+    public static makeMiniature(ad: Ad): AdMiniature {
         var ctor_img: Image | undefined | null;
         
         ctor_img = ad.imagesUrl.getAll()[0];

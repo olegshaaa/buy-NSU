@@ -4,6 +4,7 @@
 
 import Database from 'better-sqlite3'
 import * as fileSystem from 'fs';
+import { LOGGER } from '../logger';
 
 
 const pathToDB: string = 'backend/data';
@@ -13,15 +14,15 @@ const DBname: string = 'data.db';
 // recursive: true создаст все недостающие родительские папки
 if (!fileSystem.existsSync(pathToDB)) {
     fileSystem.mkdirSync(pathToDB, { recursive: true });
-    console.log('MainDB.ts : Папка data успешно создана.');
+    LOGGER.info('MainDB.ts : Папка data успешно создана.');
 } else {
-    console.log('MainDB.ts : Папка data уже существует.');
+    LOGGER.info('MainDB.ts : Папка data уже существует.');
 }
 
 export const MainDB = new Database(pathToDB + '/' + DBname);
 MainDB.pragma('foreign_keys = ON');
 
-console.log(`MainDB.ts : Объект MainDB (${DBname}) успешно инициализирован.`);
+LOGGER.info(`MainDB.ts : Объект MainDB (${DBname}) успешно инициализирован.`);
 
 // Создаём таблицы в MainDB 
 MainDB.exec(`
@@ -35,7 +36,7 @@ MainDB.exec(`
         email TEXT
         );
 `);
-console.log(`MainDB.ts : Таблица users успешно создана/уже существует в MainDB.`);
+LOGGER.info(`MainDB.ts : Таблица users успешно создана/уже существует в MainDB.`);
 
 MainDB.exec(`
     CREATE TABLE IF NOT EXISTS ads (
@@ -50,4 +51,4 @@ MainDB.exec(`
         FOREIGN KEY (ownerId) REFERENCES users(id) ON DELETE CASCADE
         );
 `);
-console.log(`MainDB.ts : Таблица ads успешно создана/уже существует в MainDB.`);
+LOGGER.info(`MainDB.ts : Таблица ads успешно создана/уже существует в MainDB.`);

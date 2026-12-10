@@ -18,6 +18,7 @@ import { PhoneNumber } from "./objects/PhoneNumber";
 import { Username } from "./objects/Username";
 import { Password } from "./objects/Password";
 import { UserRepository } from "./db/UserRepository";
+import { LOGGER } from "./logger";
 
 // async - помечание, что функция будет выполняться асинхронно и возвращает промис
 // await - указание дождаться вычисления промиса, можно только использовать в async функциях
@@ -34,6 +35,15 @@ async function basics() {
         new Date()
     );
 
+    var randUser = new User(
+        new UserId(0),
+        new Username('ru'),
+        new UserContacts(
+            new VkId('@rvk')
+        ),
+        await new Password('rand_password').hash()
+    );
+
     const admin = new User(
         new UserId(0),
         new Username('Admin'),
@@ -46,9 +56,17 @@ async function basics() {
     );
 
     try { await UserRepository.createUser(admin); }
-    catch {} 
+    catch {}
 
-    AdRepository.createAd(ad);
+    randUser.id = await UserRepository.createUserWithAutoId(randUser);
+
+    try { await AdRepository.createAd(ad); }
+    catch {
+        LOGGER.warn('basics : Объявление уже было создано, создаём дубликат');
+
+        ad.description = new AdDescription('Дубликат объявления');
+        ad.id = await AdRepository.createAdWithAutoId(ad);
+    }
 
 } basics();
 

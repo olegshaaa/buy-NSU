@@ -1,16 +1,14 @@
 import { ImageFormat } from "./ImageFormat.js";
 import { ImageUtils } from "../utils/ImageUtils.js";
 
-var utils = new ImageUtils();
-
 export class Image {
     private readonly path: string;
     private readonly format: ImageFormat;
     private readonly isHttpRequest: boolean;
 
     constructor(path: string) {
-        this.format = utils.determineFormat(path);
-        this.isHttpRequest = utils.isHttpRequest(path);
+        this.format = ImageUtils.determineFormat(path);
+        this.isHttpRequest = ImageUtils.isHttpRequest(path);
         this.path = path;
     }
 

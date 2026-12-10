@@ -5,6 +5,8 @@ import * as schema from './schema/Index.js';
 import { drizzle } from 'drizzle-orm/better-sqlite3';
 import { eq } from 'drizzle-orm';
 
+import { LOGGER } from '../logger/index.js';
+
 import { Ad, AD_MAX_IMAGES_NUMBER } from '../objects/Ad.js';
 import { AdId } from '../objects/AdId.js';
 import { UserId } from '../objects/UserId.js';
@@ -79,10 +81,10 @@ export class AdRepository {
                 .insert(schema.ADS_TABLE)
                 .values(this.adToRow(ad));
             
-            console.log(`AdRepository::createAd : Объявление #${ad.id.toString()} ${ad.title.toString()} успешно создано`);
+            LOGGER.info(`AdRepository::createAd : Объявление #${ad.id.toString()} успешно создано`);
         } 
         catch (error) {
-            console.error(`AdRepository::createAd : Ошибка при создании объявления #${ad.id.toString()} ${ad.title.toString()}: `, error);
+            LOGGER.error(`AdRepository::createAd : Ошибка при создании объявления #${ad.id.toString()} `, error);
             throw error;
         }
     }
@@ -98,12 +100,12 @@ export class AdRepository {
                 throw new Error('AdRepository::createAdWithAutoId : Ошибка записи. Невозможно захватить ID : ' + createdRow);
             }
 
-            console.log(`AdRepository::createAdWithAutoId : Объявление ${ad.id.toString()} успешно создано, присвоен ID ${createdRow.id}`);
+            LOGGER.info(`AdRepository::createAdWithAutoId : Объявление ${ad.id.toString()} успешно создано, присвоен ID ${createdRow.id}`);
             
             return new AdId(createdRow.id); 
         } 
         catch (error) {
-            console.error(`AdRepository::createAdWithAutoId : Ошибка при создании пользователя ${ad.id}: `, error);
+            LOGGER.error(`AdRepository::createAdWithAutoId : Ошибка при создании объявления ${ad.id}: `, error);
             throw error;
         }
     }
@@ -117,15 +119,15 @@ export class AdRepository {
                 .get();
 
             if (!row) {
-                console.log(`AdRepository::findById : Объявление с ID #${id.toString()} не найдено`);
+                LOGGER.info(`AdRepository::findById : Объявление с ID #${id.toString()} не найдено`);
                 return null;
             }
             
-            console.log(`AdRepository::findById : Объявление с ID #${id.toString()} найдено`);
+            LOGGER.info(`AdRepository::findById : Объявление с ID #${id.toString()} найдено`);
             return AdRepository.rowToAd(row);
         } 
         catch (error) {
-            console.error(`AdRepository::findById : Ошибка при поиске объявления по ID #${id.toString()} :`, error);
+            LOGGER.error(`AdRepository::findById : Ошибка при поиске объявления по ID #${id.toString()} :`, error);
             throw error;
         }
     }
@@ -145,10 +147,10 @@ export class AdRepository {
                 .set(updates)
                 .where(eq(schema.ADS_TABLE.id, id.getValue()));
 
-            console.log(`AdRepository::updateAd : Объявление с ID ${id} обновлено`);
+            LOGGER.info(`AdRepository::updateAd : Объявление с ID ${id} обновлено`);
         } 
         catch (error) {
-            console.error(`AdRepository::updateAd : Ошибка при обновлении объявления с ID ${id}:`, error);
+            LOGGER.error(`AdRepository::updateAd : Ошибка при обновлении объявления с ID ${id}:`, error);
             throw error;
         }
     }
@@ -159,10 +161,10 @@ export class AdRepository {
                 .delete(schema.ADS_TABLE)
                 .where(eq(schema.ADS_TABLE.id, id.getValue()));
 
-            console.log(`AdRepository::deleteAd : Объявление с ID ${id} удалено`);
+            LOGGER.info(`AdRepository::deleteAd : Объявление с ID ${id} удалено`);
         } 
         catch (error) {
-            console.error(`AdRepository::deleteAd : Ошибка при удалении объявления с ID ${id}:`, error);
+            LOGGER.error(`AdRepository::deleteAd : Ошибка при удалении объявления с ID ${id}:`, error);
             throw error;
         }
     }

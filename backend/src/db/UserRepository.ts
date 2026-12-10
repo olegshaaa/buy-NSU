@@ -5,6 +5,8 @@ import * as schema from './schema/Index.js';
 import { drizzle } from 'drizzle-orm/better-sqlite3';
 import { eq } from 'drizzle-orm';
 
+import { LOGGER } from '../logger/index.js';
+
 import { User } from '../objects/User.js';
 import { VkId } from '../objects/VkId.js';
 import { UserId } from '../objects/UserId.js';
@@ -55,6 +57,11 @@ export class UserRepository {
         };
     }
 
+    private static deleteIdInRow(row: schema.UserRow) {
+        const { id, ...rowWithOutId } = row;
+        return rowWithOutId
+    }
+
     //
 
     public static async createUser(user: User): Promise<void> {
@@ -63,10 +70,10 @@ export class UserRepository {
                 .insert(schema.USERS_TABLE)
                 .values(UserRepository.userToRow(user));
             
-            console.log(`UserRepository::createUser : Пользователь ${user.username} успешно создан`);
+            LOGGER.info(`UserRepository::createUser : Пользователь ${user.username} успешно создан`);
         } 
         catch (error) {
-            console.error(`UserRepository::createUser : Ошибка при создании пользователя ${user.username}: `, error);
+            LOGGER.error(`UserRepository::createUser : Ошибка при создании пользователя ${user.username}: `, error);
             throw error;
         }
     }
@@ -82,12 +89,12 @@ export class UserRepository {
                 throw new Error('UserRepository::createUserWothAutoId : Ошибка записи. Невозможно захватить ID : ' + createdRow);
             }
 
-            console.log(`UserRepository::createUserWothAutoId : Пользователь ${user.username} успешно создан, присвоен ID ${createdRow.id}`);
+            LOGGER.info(`UserRepository::createUserWothAutoId : Пользователь ${user.username} успешно создан, присвоен ID ${createdRow.id}`);
             
             return new UserId(createdRow.id); 
         } 
         catch (error) {
-            console.error(`UserRepository::createUserWothAutoId : Ошибка при создании пользователя ${user.username}: `, error);
+            LOGGER.error(`UserRepository::createUserWothAutoId : Ошибка при создании пользователя ${user.username}: `, error);
             throw error;
         }
     }
@@ -101,15 +108,15 @@ export class UserRepository {
                 .get();
 
             if (!row) {
-                console.log(`UserRepository::findById : Пользователь с ID #${id.toString()} не найден`);
+                LOGGER.info(`UserRepository::findById : Пользователь с ID #${id.toString()} не найден`);
                 return null;
             }
             
-            console.log(`UserRepository::findById : Пользователь с ID #${id.toString()} найден`);
+            LOGGER.info(`UserRepository::findById : Пользователь с ID #${id.toString()} найден`);
             return UserRepository.rowToUser(row);
         } 
         catch (error) {
-            console.error(`UserRepository::findById : Ошибка при поиске пользователя по ID #${id.toString()} :`, error);
+            LOGGER.error(`UserRepository::findById : Ошибка при поиске пользователя по ID #${id.toString()} :`, error);
             throw error;
         }
     }
@@ -123,15 +130,15 @@ export class UserRepository {
                 .get();
 
             if (!row) {
-                console.log(`UserRepository::findByUsername : Пользователь ${username.toString()} не найден`);
+                LOGGER.info(`UserRepository::findByUsername : Пользователь ${username.toString()} не найден`);
                 return null;
             }
             
-            console.log(`UserRepository::findByUsername : Пользователь ${username.toString()} найден`);
+            LOGGER.info(`UserRepository::findByUsername : Пользователь ${username.toString()} найден`);
             return UserRepository.rowToUser(row);
         } 
         catch (error) {
-            console.error('UserRepository::findByUsername : Ошибка при поиске пользователя по username:', error);
+            LOGGER.error('UserRepository::findByUsername : Ошибка при поиске пользователя по username:', error);
             throw error;
         }
     }
@@ -151,10 +158,10 @@ export class UserRepository {
                 .set(updates)
                 .where(eq(schema.USERS_TABLE.id, id.getValue()));
 
-            console.log(`UserRepository::updateUser : Пользователь с ID ${id} обновлён`);
+            LOGGER.info(`UserRepository::updateUser : Пользователь с ID ${id} обновлён`);
         } 
         catch (error) {
-            console.error(`UserRepository::updateUser : Ошибка при обновлении пользователя с ID ${id}:`, error);
+            LOGGER.error(`UserRepository::updateUser : Ошибка при обновлении пользователя с ID ${id}:`, error);
             throw error;
         }
     }
@@ -165,10 +172,10 @@ export class UserRepository {
                 .delete(schema.USERS_TABLE)
                 .where(eq(schema.USERS_TABLE.id, id.getValue()));
 
-            console.log(`UserRepository::deleteUser : Пользователь с ID ${id} удалён`);
+            LOGGER.info(`UserRepository::deleteUser : Пользователь с ID ${id} удалён`);
         } 
         catch (error) {
-            console.error(`UserRepository::deleteUser : Ошибка при удалении пользователя с ID ${id}:`, error);
+            LOGGER.error(`UserRepository::deleteUser : Ошибка при удалении пользователя с ID ${id}:`, error);
             throw error;
         }
     }

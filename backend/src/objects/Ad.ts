@@ -1,23 +1,41 @@
-// src/models/Ad.ts
+import { LimitedArray } from './LimitedArray.js';
+import { Image } from './Image.js';
+import { UserId } from './UserId.js';
+import { AdId } from './AdId.js';
+import { AdTitle } from './AdTitle.js';
+import { Price } from './Price.js';
+import { AdDescription } from './AdDescription.js';
 
-// 1. Полная модель (аналог struct Ad в БД)
-export type Ad = {
-    id: number;
-    title: string;
-    price: number;
-    description: string;
-    imageUrl: string | null;
-    createdAt: string;
+export const AD_MAX_IMAGES_NUMBER = 10;
+
+export class Ad {
+    public id: AdId;
+    public owner: UserId;
+    public title: AdTitle;
+    public price: Price;
+    public description: AdDescription | null;
+    public imagesUrl: LimitedArray<Image>;
+    public readonly createdAt: Date;
+
+    constructor(
+        id: AdId,
+        owner: UserId,
+        title: AdTitle, 
+        price: Price, 
+        description: AdDescription | null, 
+        imagesUrl: LimitedArray<Image>, 
+        createdAt: Date
+    ){
+        if(imagesUrl.getCapacity() != AD_MAX_IMAGES_NUMBER){
+            throw new Error(`Ad::constructor: Вместимость массива изображений должна составлять ${AD_MAX_IMAGES_NUMBER}, а не ${imagesUrl.getCapacity()}`);
+        }
+
+        this.id = id;
+        this.owner = owner;
+        this.title = title;
+        this.price = price;
+        this.description = description;
+        this.imagesUrl = imagesUrl;
+        this.createdAt = createdAt;
+    }
 }
-
-// 2. DTO для создания (пользователь НЕ передает id и дату, они создаются на сервере)
-export type CreateAdDto = {
-    title: string;
-    price: number;
-    description?: string;    // ? означает, что поле необязательное
-    imageUrl?: string;
-}
-
-// 3. DTO для обновления (все поля необязательные, обновляем только то, что прислали)
-export type UpdateAdDto = Partial<CreateAdDto>; 
-// Partial<T> — это встроенная утилита TS, которая делает все поля типа T необязательными (?).

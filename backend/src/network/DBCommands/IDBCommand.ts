@@ -1,5 +1,5 @@
 export abstract class IDBCommand {
     
-    abstract execute(): void;
+    public abstract execute(): Promise<void>;
 
 }

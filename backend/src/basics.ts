@@ -19,54 +19,15 @@ import { Username } from "./objects/Username";
 import { Password } from "./objects/Password";
 import { UserRepository } from "./db/UserRepository";
 import { LOGGER } from "./logger";
+import { CreateUserWithAutoIdDBCommand } from "./network/DBCommands/CreateUserWithAutoIdDBCommand";
+import { DeleteUserDBCommand } from "./network/DBCommands/DeleteUserDBCommand";
+import { FindUserByUsernameDBCommand } from "./network/DBCommands/FindUserByUsernameDBCommand";
 
 // async - помечание, что функция будет выполняться асинхронно и возвращает промис
 // await - указание дождаться вычисления промиса, можно только использовать в async функциях
 
 async function basics() {
 
-    var ad = new Ad(
-        new AdId(5),
-        new UserId(0),
-        new AdTitle('Палочка выручалочка'),
-        new Price(42),
-        new AdDescription('Чего? Какая ещё палка?'),
-        new LimitedArray<Image>(10).push(new Image('uploads/test.png')),
-        new Date()
-    );
-
-    var randUser = new User(
-        new UserId(0),
-        new Username('runew2'),
-        new UserContacts(
-            new VkId('@rvk')
-        ),
-        await new Password('rand_password').hash()
-    );
-
-    const admin = new User(
-        new UserId(0),
-        new Username('Admin'),
-        new UserContacts(
-            new VkId('@vk_admin'),
-            new PhoneNumber('+7-800 55 5-35 -  35'),
-            null, null
-        ),
-        await new Password('admin1234').hash()
-    );
-
-    try { await UserRepository.createUser(admin); }
-    catch {}
-
-    randUser.id = await UserRepository.createUserWithAutoId(randUser);
-
-    try { await AdRepository.createAd(ad); }
-    catch {
-        LOGGER.warn('basics : Объявление уже было создано, создаём дубликат');
-
-        ad.description = new AdDescription('Дубликат объявления');
-        ad.id = await AdRepository.createAdWithAutoId(ad);
-    }
 
 } basics();
 

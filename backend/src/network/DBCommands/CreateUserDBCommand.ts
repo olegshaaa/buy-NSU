@@ -11,7 +11,7 @@ export class CreateUserDBCommand extends IDBCommand {
         this.user = user;
     }
 
-    execute(): void {
+    public async execute(): Promise<void> {
         UserRepository.createUser(this.user);
     };
 

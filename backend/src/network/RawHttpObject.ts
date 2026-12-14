@@ -1,12 +1,9 @@
-import {IncomingHttpHeaders } from "node:http";
-
 export class RawHttpObject {
-    public method: string;
+    public method: string | null;
     public url: string;
     public headers: Record<string, string | string[]>;
     public body: any;
-    public query: Record<string, string>
-    public params?: Record<string, string>;
+    public query: Record<string, string>;
 
     public constructor (
         method: string,

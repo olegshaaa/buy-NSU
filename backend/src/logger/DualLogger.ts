@@ -11,11 +11,11 @@ export class DualLogger extends ILogger {
     private consoleLogger: ConsoleLogger;
     private fileLogger: FileLogger;
 
-    public constructor(logLevel: LogLevel, filePath: string){
+    public constructor(logLevel: LogLevel, folderPath: string){
         super(logLevel);
 
         this.consoleLogger = new ConsoleLogger(logLevel);
-        this.fileLogger = new FileLogger(logLevel, filePath);
+        this.fileLogger = new FileLogger(logLevel, folderPath);
     }
 
     
@@ -35,8 +35,8 @@ export class DualLogger extends ILogger {
     }
 
     public error(message: string, error?: Error | unknown): void {
-        this.consoleLogger.warn(message, error);
-        this.fileLogger.warn(message, error);
+        this.consoleLogger.error(message, error);
+        this.fileLogger.error(message, error);
     }
 
 }

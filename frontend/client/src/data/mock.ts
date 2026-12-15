@@ -1,5 +1,9 @@
 // Сид-данные по референсу. Пути к фото — в PHOTOS (сюда подставим экспорты из Фигмы).
-import type { CategoryId, Listing, Seller, UserProfile } from './types'
+// import type { CategoryId, Listing, Seller, UserProfile } from './objects';
+import type { CategoryId } from './objects/CategoryId';
+import type { Listing } from './objects/Listing';
+import type { Seller } from './objects/Seller';
+import type { UserProfile } from './objects/UserProfile';
 
 const u = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=70`
 

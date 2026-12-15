@@ -1,4 +1,4 @@
-import type { Condition, Listing } from '../data/types'
+import type { Condition, Listing } from '../data/objects'
 
 export const formatPrice = (n: number): string =>
   n === 0 ? 'Бесплатно' : `${new Intl.NumberFormat('ru-RU').format(n)} ₽`

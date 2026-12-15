@@ -6,7 +6,7 @@ import ListingRow from '../components/ListingRow.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { favoritesListings, sellerOf, toggleFavorite } from '../store/marketplace'
 import { CATEGORIES } from '../data/mock'
-import type { CategoryId } from '../data/types'
+import type { CategoryId } from '../data/objects/index.ts'
 
 const router = useRouter()
 const catFilter = ref<'all' | CategoryId>('all')

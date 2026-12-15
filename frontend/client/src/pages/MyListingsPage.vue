@@ -7,7 +7,7 @@ import ListingRow from '../components/ListingRow.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { myListings, removeListing, setStatus } from '../store/marketplace.ts'
 import { statusMeta } from '../utils/format.ts'
-import type { Listing } from '../data/types.ts'
+import type { Listing } from '../data/objects/index.ts'
 
 const router = useRouter()
 type TabKey = 'active' | 'archived'

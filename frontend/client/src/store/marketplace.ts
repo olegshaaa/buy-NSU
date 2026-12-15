@@ -1,6 +1,6 @@
 // Единый реактивный стор: объявления, избранное, сессия, тосты. Всё в памяти.
 import { computed, reactive } from 'vue'
-import type { Listing, ListingDraftInput, ListingStatus, Seller, Toast, UserProfile } from '../data/types'
+import type { Listing, ListingDraftInput, ListingStatus, Seller, Toast, UserProfile } from '../data/objects'
 import { seedListings, seedUser } from '../data/mock'
 
 const state = reactive({

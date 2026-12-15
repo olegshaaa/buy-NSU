@@ -6,7 +6,7 @@ import SmartImage from './SmartImage.vue'
 import { isFavorite, toggleFavorite } from '../store/marketplace'
 import { CATEGORIES } from '../data/mock'
 import { discountPercent, formatPrice, timeAgo } from '../utils/format'
-import type { Listing } from '../data/types'
+import type { Listing } from '../data/objects/index.ts'
 
 const props = defineProps<{ listing: Listing; index?: number }>()
 const router = useRouter()

@@ -8,7 +8,7 @@ import BottomSheet from '../components/BottomSheet.vue'
 import { activeListings } from '../store/marketplace'
 import { CATEGORIES } from '../data/mock'
 import { conditionLabel, plural } from '../utils/format'
-import type { CategoryId, Condition } from '../data/types'
+import type { CategoryId, Condition } from '../data/objects/index.ts'
 
 type SortKey = 'new' | 'cheap' | 'expensive' | 'popular'
 const CONDITIONS: Condition[] = ['new', 'like-new', 'used']

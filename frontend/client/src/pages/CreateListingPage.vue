@@ -8,7 +8,7 @@ import RulesContent from '../components/RulesContent.vue'
 import { addListing, getListing, toast, updateListing } from '../store/marketplace'
 import { CATEGORIES, DEMO_PHOTOS, LOCATIONS } from '../data/mock'
 import { conditionLabel } from '../utils/format'
-import type { CategoryId, Condition, ListingDraftInput } from '../data/types'
+import type { CategoryId, Condition, ListingDraftInput } from '../data/objects/index.ts'
 
 const route = useRoute()
 const router = useRouter()

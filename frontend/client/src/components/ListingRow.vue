@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router'
 import SmartImage from './SmartImage.vue'
 import { CATEGORIES } from '../data/mock'
 import { discountPercent, formatPrice } from '../utils/format'
-import type { Listing } from '../data/types'
+import type { Listing } from '../data/objects/index.ts'
 
 const props = defineProps<{ listing: Listing; index?: number }>()
 const router = useRouter()

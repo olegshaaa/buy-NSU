@@ -6,25 +6,22 @@ import SmartImage from '../components/SmartImage.vue'
 import EmptyState from '../components/EmptyState.vue'
 import ProductCard from '../components/ProductCard.vue'
 import { activeListings, getListing, incrementViews, isFavorite, removeListing, sellerOf, setStatus, toast, toggleFavorite } from '../store/marketplace'
-import { CATEGORIES } from '../data/mock'
-import { conditionLabel, discountPercent, formatPrice, plural, timeAgo } from '../utils/format'
+import { formatPrice, plural, timeAgo } from '../utils/format'
 
 const route = useRoute()
 const router = useRouter()
 const listing = computed(() => getListing(String(route.params.id)))
-const cat = computed(() => listing.value ? CATEGORIES.find(c => c.id === listing.value!.category)! : CATEGORIES[0])
 const mine = computed(() => listing.value?.sellerId === 'me')
 const seller = computed(() => listing.value ? sellerOf(listing.value) : null)
 const fav = computed(() => listing.value ? isFavorite(listing.value.id) : false)
 const activePhoto = ref(0)
-const similar = computed(() => listing.value ? activeListings.value.filter(l => l.category === listing.value!.category && l.id !== listing.value!.id).slice(0, 4) : [])
+const similar = computed(() => listing.value ? activeListings.value.filter(l => l.id !== listing.value!.id).slice(0, 4) : [])
 
 onMounted(() => {
   const l = listing.value
   if (l && l.sellerId !== 'me' && l.status === 'active') incrementViews(l.id)
 })
 
-/* Контакты продавца: почта всегда, ВК и Телеграм — если указаны */
 interface ContactRow { icon: string; label: string; value: string; href: string; copy: string; tint: string }
 const contactRows = computed<ContactRow[]>(() => {
   const c = seller.value?.contacts
@@ -38,14 +35,9 @@ const contactRows = computed<ContactRow[]>(() => {
 })
 
 async function copyContact(row: ContactRow) {
-  try {
-    await navigator.clipboard.writeText(row.copy)
-    toast(`Скопировано: ${row.copy}`, { icon: 'check' })
-  } catch {
-    toast('Не удалось скопировать', { icon: 'alert' })
-  }
+  try { await navigator.clipboard.writeText(row.copy); toast(`Скопировано: ${row.copy}`, { icon: 'check' }) }
+  catch { toast('Не удалось скопировать', { icon: 'alert' }) }
 }
-
 function remove() {
   if (!listing.value) return
   removeListing(listing.value.id)
@@ -68,13 +60,11 @@ async function share() {
       </div>
 
       <div class="detail-grid">
-        <!-- Галерея -->
         <section class="detail-left card rise-in overflow-hidden">
           <div class="relative aspect-4/3">
-            <SmartImage :src="listing.photos[activePhoto]" :alt="listing.title" :icon="cat.icon" :tint="cat.tint" />
+            <SmartImage :src="listing.photos[activePhoto]" :alt="listing.title" />
             <div class="absolute left-3 top-3 flex gap-1.5">
-              <span v-if="listing.price === 0" class="tag tag-free">Бесплатно</span>
-              <span v-else-if="listing.oldPrice" class="tag tag-sale">−{{ discountPercent(listing) }}%</span>
+              
               <span v-if="listing.status === 'sold'" class="tag" style="background: var(--blue-600); color: #fff">Продано</span>
               <span v-if="listing.status === 'draft'" class="tag" style="background: var(--amber-500); color: #fff">Черновик</span>
               <span v-if="listing.status === 'archived'" class="tag" style="background: var(--muted); color: #fff">В архиве</span>
@@ -87,23 +77,16 @@ async function share() {
           <div v-if="listing.photos.length > 1" class="h-scroll p-2.5">
             <button v-for="(p, i) in listing.photos" :key="p" class="h-16 w-16 overflow-hidden rounded-lg"
               :style="{ boxShadow: activePhoto === i ? '0 0 0 2.5px var(--green-600)' : 'none' }" :aria-label="`Фото ${i + 1}`" @click="activePhoto = i">
-              <SmartImage :src="p" :alt="`Фото ${i + 1}`" :icon="cat.icon" :tint="cat.tint" />
+              <SmartImage :src="p" :alt="`Фото ${i + 1}`" />
             </button>
           </div>
         </section>
 
-        <!-- Инфо -->
         <div class="space-y-4">
           <section class="rise-in" style="animation-delay: 60ms">
-            <div class="flex flex-wrap items-baseline gap-2">
-              <span class="price text-[26px]">{{ formatPrice(listing.price) }}</span>
-              <span v-if="listing.oldPrice" class="price-old text-[13px]">Было {{ formatPrice(listing.oldPrice) }}</span>
-              <span v-if="listing.oldPrice" class="tag tag-sale">дешевле на {{ discountPercent(listing) }}%</span>
-            </div>
+             <div class="price text-[26px]">{{ formatPrice(listing.price) }}</div>
             <h1 class="h-display mt-1 text-[22px] leading-snug">{{ listing.title }}</h1>
             <div class="mt-3 flex flex-wrap gap-1.5">
-              <span class="meta-chip"><Icon name="check-badge" :size="13" /> {{ conditionLabel[listing.condition] }}</span>
-              <span class="meta-chip"><Icon :name="cat.icon" :size="13" /> {{ cat.label }} → {{ listing.subcategory }}</span>
               <span class="meta-chip"><Icon name="pin" :size="13" /> {{ listing.location }}</span>
               <span class="meta-chip"><Icon name="clock" :size="13" /> {{ timeAgo(listing.createdAt) }}</span>
               <span class="meta-chip"><Icon name="eye" :size="13" /> {{ listing.views }} {{ plural(listing.views, ['просмотр', 'просмотра', 'просмотров']) }}</span>
@@ -130,7 +113,6 @@ async function share() {
             </div>
           </section>
 
-          <!-- Контакты продавца вместо внутренних сообщений -->
           <section v-if="!mine && contactRows.length" class="card rise-in overflow-hidden" style="animation-delay: 160ms">
             <h2 class="sec-title px-4 pb-1 pt-4 text-[14px]">Контакты продавца</h2>
             <div class="divide-rows">
@@ -140,9 +122,7 @@ async function share() {
                   <span class="text-muted block text-[11px]">{{ row.label }}</span>
                   <a :href="row.href" target="_blank" rel="noopener" class="link block truncate text-[13px]">{{ row.value }}</a>
                 </span>
-                <button class="icon-btn icon-btn-sm" aria-label="Скопировать контакт" @click="copyContact(row)">
-                  <Icon name="copy" :size="15" />
-                </button>
+                <button class="icon-btn icon-btn-sm" aria-label="Скопировать контакт" @click="copyContact(row)"><Icon name="copy" :size="15" /></button>
               </div>
             </div>
             <p class="hint px-4 pb-4 pt-2">Договаривайся о встрече в кампусе — предоплат не просим.</p>
@@ -165,7 +145,7 @@ async function share() {
       </div>
 
       <section v-if="similar.length" class="rise-in mt-8" style="animation-delay: 220ms">
-        <h2 class="sec-title mb-3">Похожее рядом</h2>
+        <h2 class="sec-title mb-3">Ещё в кампусе</h2>
         <div class="product-grid">
           <ProductCard v-for="(l, i) in similar" :key="l.id" :listing="l" :index="i" />
         </div>

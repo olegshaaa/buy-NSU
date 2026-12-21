@@ -1,4 +1,5 @@
 <script setup lang="ts">
+// Форма публикации: фото, название, цена, место, описание. Без категорий и состояния.
 import { computed, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import Icon from '../components/Icon.vue'
@@ -6,26 +7,23 @@ import SmartImage from '../components/SmartImage.vue'
 import BottomSheet from '../components/BottomSheet.vue'
 import RulesContent from '../components/RulesContent.vue'
 import { addListing, getListing, toast, updateListing } from '../store/marketplace'
-import { CATEGORIES, DEMO_PHOTOS, LOCATIONS } from '../data/mock'
-import { conditionLabel } from '../utils/format'
-import type { CategoryId, Condition, ListingDraftInput } from '../data/objects/index.ts'
+import { DEMO_PHOTOS, LOCATIONS } from '../data/mock'
+import type { ListingDraftInput } from '../data/types'
 
 const route = useRoute()
 const router = useRouter()
-const CONDITIONS: Condition[] = ['new', 'like-new', 'used']
-const catOptions = CATEGORIES.flatMap(c => c.subs.map(s => ({ value: `${c.id}/${s}`, label: `${c.label} → ${s}` })))
 
 const editId = computed(() => (route.query.edit as string) || null)
 const editing = computed(() => (editId.value ? getListing(editId.value) : undefined))
 
-const form = reactive({ title: '', catSub: '', condition: 'like-new' as Condition, price: '', description: '', location: LOCATIONS[0] })
+const form = reactive({ title: '', price: '', description: '', location: LOCATIONS[0] })
 const photos = ref<string[]>([])
 const errors = reactive<Record<string, string>>({})
 const shake = ref(false)
 const rulesOpen = ref(false)
 
 function resetForm() {
-  form.title = ''; form.catSub = ''; form.condition = 'like-new'; form.price = ''; form.description = ''; form.location = LOCATIONS[0]
+  form.title = ''; form.price = ''; form.description = ''; form.location = LOCATIONS[0]
   photos.value = []
   Object.keys(errors).forEach(k => delete errors[k])
 }
@@ -34,8 +32,6 @@ watch(editId, id => {
   const l = getListing(id)
   if (!l) { router.replace('/new'); return }
   form.title = l.title
-  form.catSub = `${l.category}/${l.subcategory}`
-  form.condition = l.condition
   form.price = String(l.price)
   form.description = l.description
   form.location = l.location
@@ -53,8 +49,7 @@ function onDrop(e: DragEvent) { addFiles(e.dataTransfer?.files ?? null) }
 function removePhoto(i: number) { const [url] = photos.value.splice(i, 1); if (url.startsWith('blob:')) URL.revokeObjectURL(url) }
 function setMain(i: number) { if (i === 0) return; const [p] = photos.value.splice(i, 1); photos.value.unshift(p) }
 function addDemoPhotos() {
-  const cat = (form.catSub.split('/')[0] || 'home') as CategoryId
-  const pool = DEMO_PHOTOS[cat].filter(p => !photos.value.includes(p))
+  const pool = DEMO_PHOTOS.filter(p => !photos.value.includes(p))
   photos.value.push(...pool.slice(0, 10 - photos.value.length))
   toast('Добавили пример фото', { icon: 'camera' })
 }
@@ -62,7 +57,6 @@ function addDemoPhotos() {
 function validateField(key: string): boolean {
   let msg = ''
   if (key === 'title' && form.title.trim().length < 4) msg = 'Минимум 4 символа — что продаёшь?'
-  if (key === 'catSub' && !form.catSub) msg = 'Выбери категорию'
   if (key === 'price' && form.price === '') msg = 'Укажи цену (0 — если отдаёшь даром)'
   if (key === 'description' && form.description.trim().length < 20) msg = 'Хотя бы 20 символов — так доверяют больше'
   if (msg) errors[key] = msg
@@ -70,7 +64,7 @@ function validateField(key: string): boolean {
   return !msg
 }
 function validateAll(): boolean {
-  const keys = ['title', 'catSub', 'price', 'description']
+  const keys = ['title', 'price', 'description']
   const ok = keys.map(validateField).every(Boolean)
   if (!ok) {
     shake.value = true
@@ -80,8 +74,7 @@ function validateAll(): boolean {
   return ok
 }
 function buildPayload(status: ListingDraftInput['status']): ListingDraftInput {
-  const [category, subcategory] = form.catSub.split('/') as [CategoryId, string]
-  return { title: form.title.trim(), price: Number(form.price || 0), category, subcategory, condition: form.condition, description: form.description.trim(), photos: [...photos.value], location: form.location, status }
+  return { title: form.title.trim(), price: Number(form.price || 0), description: form.description.trim(), photos: [...photos.value], location: form.location, status }
 }
 function publish() {
   if (!validateAll()) return
@@ -97,10 +90,8 @@ function publish() {
 }
 function saveDraft() {
   if (form.title.trim().length < 1) { errors.title = 'Хотя бы название — чтобы не потерять'; return }
-  const payload = buildPayload('draft')
-  if (!payload.subcategory) { payload.category = 'home'; payload.subcategory = 'Мебель' }
-  if (editing.value) { updateListing(editing.value.id, payload); toast('Черновик обновлён', { icon: 'archive' }) }
-  else { addListing(payload); toast('Черновик сохранён', { icon: 'archive' }) }
+  if (editing.value) { updateListing(editing.value.id, buildPayload('draft')); toast('Черновик обновлён', { icon: 'archive' }) }
+  else { addListing(buildPayload('draft')); toast('Черновик сохранён', { icon: 'archive' }) }
   router.push('/my-listings')
 }
 </script>
@@ -114,7 +105,7 @@ function saveDraft() {
         <span class="label" style="margin-bottom: 0">Фото товара</span>
         <span class="text-muted text-[11.5px]">{{ photos.length }} из 10</span>
       </div>
-      <div class="grid grid-cols-3 gap-2.5 sm:grid-cols-5" @dragover.prevent @drop.prevent="onDrop">
+      <div class="grid grid-cols-5 gap-2.5" @dragover.prevent @drop.prevent="onDrop">
         <div v-for="(p, i) in photos" :key="p" class="relative aspect-square cursor-pointer overflow-hidden rounded-xl"
           :title="i === 0 ? 'Главное фото' : 'Сделать главным'" @click="setMain(i)">
           <SmartImage :src="p" :alt="`Фото ${i + 1}`" icon="camera" />
@@ -136,39 +127,20 @@ function saveDraft() {
       <label class="label" for="inp-title">Название <span class="req">*</span></label>
       <input id="inp-title" v-model="form.title" class="input" :class="{ invalid: errors.title }" maxlength="70" placeholder="Настольная лампа, жёлтая" @blur="validateField('title')" />
       <p v-if="errors.title" class="error-text">{{ errors.title }}</p>
-      <p v-else class="hint">Коротко и понятно — что продаёшь?</p>
-    </div>
-
-    <div id="f-catSub" class="rise-in" style="animation-delay: 120ms">
-      <label class="label" for="inp-cat">Категория <span class="req">*</span></label>
-      <div class="select-wrap">
-        <select id="inp-cat" v-model="form.catSub" class="select" :class="{ invalid: errors.catSub }" @change="validateField('catSub')">
-          <option value="" disabled>Выбери категорию</option>
-          <option v-for="o in catOptions" :key="o.value" :value="o.value">{{ o.label }}</option>
-        </select>
-        <Icon name="chevron-down" :size="16" />
-      </div>
-      <p v-if="errors.catSub" class="error-text">{{ errors.catSub }}</p>
-    </div>
-
-    <div class="rise-in" style="animation-delay: 150ms">
-      <span class="label">Состояние <span class="req">*</span></span>
-      <div class="seg" role="radiogroup" aria-label="Состояние">
-        <button v-for="c in CONDITIONS" :key="c" class="seg-btn" :class="{ on: form.condition === c }" role="radio" :aria-checked="form.condition === c" @click="form.condition = c">{{ conditionLabel[c] }}</button>
-      </div>
+      <p v-else class="hint">Коротко и понятно - что продаёшь?</p>
     </div>
 
     <div class="grid gap-4 sm:grid-cols-2">
-      <div id="f-price" class="rise-in" style="animation-delay: 180ms">
+      <div id="f-price" class="rise-in" style="animation-delay: 120ms">
         <label class="label" for="inp-price">Цена <span class="req">*</span></label>
         <div class="relative">
           <input id="inp-price" v-model="form.price" class="input pr-9" :class="{ invalid: errors.price }" inputmode="numeric" placeholder="700" @input="form.price = form.price.replace(/\D/g, '').slice(0, 7)" @blur="validateField('price')" />
           <span class="text-muted absolute right-3.5 top-1/2 -translate-y-1/2 text-[14px]">₽</span>
         </div>
         <p v-if="errors.price" class="error-text">{{ errors.price }}</p>
-        <p v-else class="hint">0 ₽ — метка «Бесплатно»</p>
+        <p v-else class="hint">0 ₽ - метка «Бесплатно»</p>
       </div>
-      <div class="rise-in" style="animation-delay: 200ms">
+      <div class="rise-in" style="animation-delay: 140ms">
         <label class="label" for="inp-loc">Где забирать</label>
         <div class="select-wrap">
           <select id="inp-loc" v-model="form.location" class="select">
@@ -179,12 +151,12 @@ function saveDraft() {
       </div>
     </div>
 
-    <div id="f-description" class="rise-in" style="animation-delay: 220ms">
+    <div id="f-description" class="rise-in" style="animation-delay: 160ms">
       <label class="label" for="inp-desc">Описание <span class="req">*</span></label>
       <textarea id="inp-desc" v-model="form.description" class="textarea" :class="{ invalid: errors.description }" maxlength="600" placeholder="Удобная лампа для вечерней учёбы. Всё работает, без царапин…" @blur="validateField('description')" />
       <div class="flex items-baseline justify-between gap-2">
         <p v-if="errors.description" class="error-text">{{ errors.description }}</p>
-        <p v-else class="hint">Расскажи о состоянии, комплекте и особенностях вещи.</p>
+        <p v-else class="hint">Расскажи о комплекте и особенностях вещи.</p>
         <span class="text-muted shrink-0 text-[11px]">{{ form.description.length }}/600</span>
       </div>
     </div>

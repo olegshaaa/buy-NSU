@@ -38,7 +38,6 @@ function runAction(fn: () => void) { menuId.value = null; fn() }
   <div class="space-y-4">
     <div class="rise-in flex items-center justify-between gap-3">
       <h1 class="h-display text-[28px]">Мои объявления</h1>
-      <button class="btn btn-primary btn-sm" @click="router.push('/new')"><Icon name="plus" :size="15" /> Разместить</button>
     </div>
 
     <div class="pill-tabs two rise-in" style="animation-delay: 60ms" role="tablist" aria-label="Статус объявлений">

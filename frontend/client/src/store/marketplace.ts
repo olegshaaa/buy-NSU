@@ -1,7 +1,11 @@
-// Единый реактивный стор: объявления, избранное, сессия, тосты. Всё в памяти.
+// Единый реактивный стор: объявления, избранное, сессия, тосты.
+// Источник истины для UI — память; при старте пробуем подтянуть данные с бэка,
+// при недоступности сервера тихо остаёмся на моках.
 import { computed, reactive } from 'vue'
 import type { Listing, ListingDraftInput, ListingStatus, Seller, Toast, UserProfile } from '../data/objects'
 import { seedListings, seedUser } from '../data/mock'
+import { MapUtils } from '../data/utils/MapUtils'
+import { api } from '../api/http'
 
 const state = reactive({
   session: true,
@@ -47,7 +51,7 @@ export function sellerOf(l: Listing): Seller {
   return l.seller ?? { id: l.sellerId, name: 'Студент НГУ', rating: 5, deals: 0, contacts: { email: 'student@g.nsu.ru' } }
 }
 
-/* Избранное */
+/* Избранное (клиентское) */
 export function toggleFavorite(id: string) {
   const i = state.favorites.indexOf(id)
   if (i > -1) {
@@ -59,7 +63,7 @@ export function toggleFavorite(id: string) {
   }
 }
 
-/* Объявления */
+/* Объявления (пока локально; запись на бэк включим, когда появятся их роуты) */
 export function addListing(input: ListingDraftInput): string {
   const id = `l-${Date.now().toString(36)}`
   state.listings.unshift({ ...input, id, createdAt: Date.now(), views: 0, sellerId: 'me' })
@@ -112,3 +116,17 @@ export function login(email: string) {
   toast(`С возвращением, ${state.user.name.split(' ')[0]}!`, { icon: 'sparkles' })
 }
 export const logout = () => { state.session = false }
+
+/* Синхронизация чтения с бэком: тихо no-op, пока сервер не поднят */
+export async function trySyncWithBackend(): Promise<boolean> {
+  try {
+    const [ads, me] = await Promise.all([api.listAds(), api.getMe()])
+    state.listings = ads.map(a => MapUtils.mapListing(a))
+    state.user = MapUtils.mapUserProfile(me)
+    state.favorites = state.favorites.filter(id => state.listings.some(l => l.id === id))
+    return true
+  } catch {
+    return false
+  }
+}
+void trySyncWithBackend()

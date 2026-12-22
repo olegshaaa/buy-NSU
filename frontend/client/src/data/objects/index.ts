@@ -1,5 +1,3 @@
-export type { CategoryId } from "./CategoryId";
-export type { Condition } from "./Condition";
 export type { Contacts } from "./Contacts";
 export type { Listing } from "./Listing";
 export type { ListingDraftInput } from "./ListingDraftInput";

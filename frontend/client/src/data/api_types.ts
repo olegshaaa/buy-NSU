@@ -73,7 +73,6 @@ export interface AdListQuery {
   priceMin?: Price
   priceMax?: Price
   freeOnly?: boolean
-  nearby?: boolean
   sort?: 'new' | 'cheap' | 'expensive' | 'popular'
   owner?: UserId
   status?: AdStatus[]

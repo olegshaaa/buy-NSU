@@ -10,20 +10,18 @@ import { plural } from '../utils/format'
 
 type SortKey = 'new' | 'cheap' | 'expensive' | 'popular'
 const q = ref('')
-const nearby = ref(false)
 const freeOnly = ref(false)
 const sheetOpen = ref(false)
 const filters = reactive({ min: '', max: '', sort: 'new' as SortKey })
 
 const filterCount = computed(() =>
   (filters.min ? 1 : 0) + (filters.max ? 1 : 0) + (filters.sort !== 'new' ? 1 : 0))
-const hasFilters = computed(() => !!q.value || nearby.value || freeOnly.value || filterCount.value > 0)
+const hasFilters = computed(() => !!q.value || freeOnly.value || filterCount.value > 0)
 
 const results = computed(() => {
   let list = activeListings.value
   const query = q.value.trim().toLowerCase()
   if (query) list = list.filter(l => `${l.title} ${l.description}`.toLowerCase().includes(query))
-  if (nearby.value) list = list.filter(l => l.location.includes('Общежитие'))
   if (freeOnly.value) list = list.filter(l => l.price === 0)
   if (filters.min) list = list.filter(l => l.price >= Number(filters.min))
   if (filters.max) list = list.filter(l => l.price <= Number(filters.max))
@@ -36,7 +34,7 @@ const results = computed(() => {
 })
 
 function resetFilters() { filters.min = ''; filters.max = ''; filters.sort = 'new' }
-function resetAll() { q.value = ''; nearby.value = false; freeOnly.value = false; resetFilters() }
+function resetAll() { q.value = ''; freeOnly.value = false; resetFilters() }
 const sanitizePrice = (v: string) => v.replace(/\D/g, '').slice(0, 7)
 </script>
 
@@ -59,9 +57,7 @@ const sanitizePrice = (v: string) => v.replace(/\D/g, '').slice(0, 7)
         <Icon name="sliders" :size="14" /> Фильтры
         <span v-if="filterCount > 0" class="cnt">{{ filterCount }}</span>
       </button>
-      <button class="chip" :class="{ on: nearby }" :aria-pressed="nearby" @click="nearby = !nearby"><Icon name="pin" :size="14" /> Рядом</button>
       <button class="chip" :class="{ on: freeOnly }" :aria-pressed="freeOnly" @click="freeOnly = !freeOnly"><Icon name="tag" :size="14" /> Бесплатно</button>
-      <button class="chip" aria-label="Все фильтры" @click="sheetOpen = true"><Icon name="arrow-right" :size="14" /></button>
     </div>
 
     <section>

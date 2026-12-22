@@ -8,7 +8,7 @@ import { MapUtils } from '../data/utils/MapUtils'
 import { api } from '../api/http'
 
 const state = reactive({
-  session: true,
+  session: false,
   user: { ...seedUser } as UserProfile,
   listings: [...seedListings] as Listing[],
   favorites: ['l-books', 'l-bike', 'l-lamp', 'l-casio'] as string[],
@@ -110,10 +110,16 @@ export function incrementViews(id: string) {
 
 /* Профиль / сессия */
 export const updateUser = (patch: Partial<UserProfile>) => Object.assign(state.user, patch)
-export function login(email: string) {
+
+// Пока бэка нет: локальная проверка формы. Когда появится сервер — заменим на api.login.
+export async function login(email: string, password: string): Promise<{ ok: boolean; error?: string }> {
+  await new Promise(r => setTimeout(r, 300))
+  if (!/@([a-z]+\.)?nsu\.ru$/i.test(email)) return { ok: false, error: 'Нужна почта НГУ: @nsu.ru или @g.nsu.ru' }
+  if (password.length < 6) return { ok: false, error: 'Пароль не короче 6 символов' }
   state.session = true
   state.user.email = email
   toast(`С возвращением, ${state.user.name.split(' ')[0]}!`, { icon: 'sparkles' })
+  return { ok: true }
 }
 export const logout = () => { state.session = false }
 

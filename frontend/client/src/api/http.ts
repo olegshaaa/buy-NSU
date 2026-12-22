@@ -36,7 +36,6 @@ function qs(q?: AdListQuery): string {
   if (q.priceMin !== undefined) p.set('priceMin', String(q.priceMin))
   if (q.priceMax !== undefined) p.set('priceMax', String(q.priceMax))
   if (q.freeOnly) p.set('freeOnly', '1')
-  if (q.nearby) p.set('nearby', '1')
   if (q.sort) p.set('sort', q.sort)
   if (q.owner !== undefined) p.set('owner', String(q.owner))
   if (q.status?.length) p.set('status', q.status.join(','))

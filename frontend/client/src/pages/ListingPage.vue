@@ -64,7 +64,6 @@ async function share() {
           <div class="relative aspect-4/3">
             <SmartImage :src="listing.photos[activePhoto]" :alt="listing.title" />
             <div class="absolute left-3 top-3 flex gap-1.5">
-              
               <span v-if="listing.status === 'sold'" class="tag" style="background: var(--blue-600); color: #fff">Продано</span>
               <span v-if="listing.status === 'draft'" class="tag" style="background: var(--amber-500); color: #fff">Черновик</span>
               <span v-if="listing.status === 'archived'" class="tag" style="background: var(--muted); color: #fff">В архиве</span>

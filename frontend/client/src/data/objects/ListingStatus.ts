@@ -1,1 +1,1 @@
-export type ListingStatus = 'active' | 'sold' | 'draft' | 'archived';
+export type ListingStatus = 'active' | 'sold' | 'archived';

@@ -1,11 +1,8 @@
 
 export interface UserProfile { 
-  name: string; 
-  about: string; 
-  email: string; 
-  avatar: string; 
-  rating: number; 
-  reviews: number; 
+  name: string;
+  phone: string;
+  email: string;
   vk: string; 
-  tg: string 
+  tg: string;
 }

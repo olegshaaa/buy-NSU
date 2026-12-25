@@ -3,6 +3,7 @@ import { FindAdByIdDBCommand } from "../DBCommands/FindAdByIdDBCommand";
 import { RawHttpObject } from "../RawHttpObject";
 import { AdId } from "../../objects/AdId";
 import { IDBCommand } from "../DBCommands/IDBCommand";
+import { DBCommandToken } from "../DBCommandToken";
 
 
 // Структура запроса на получение объявления:
@@ -17,11 +18,8 @@ import { IDBCommand } from "../DBCommands/IDBCommand";
  */
 
 export class FindAdByIdFactory extends ICommandFactory {
-    private parseAdId(rawHttp: RawHttpObject): AdId {
-        if (rawHttp.method != "GET" || rawHttp.headers['X-Command-Name'] != 'Find-Ad-By-Id') {
-            throw new Error("FindAdByIdFactory::createCommand - incorrect method");
-        }
-        const stringfiedValue = rawHttp.headers['X-Ad-Id'];
+    private parseAdId(initList: any): AdId {
+        const stringfiedValue = initList['X-Ad-Id'];
         if (stringfiedValue) {
             const parsedValue = Number(stringfiedValue);
 
@@ -33,8 +31,14 @@ export class FindAdByIdFactory extends ICommandFactory {
     }
 
 
-    public createCommand(rawHttp: RawHttpObject): IDBCommand {
+    public async createCommand(rawHttp: RawHttpObject): Promise<IDBCommand> {
         const id: AdId = this.parseAdId(rawHttp);
+        let command: IDBCommand = new FindAdByIdDBCommand(id);
+        return command;
+    }
+
+    public async create(token: DBCommandToken): Promise<IDBCommand> {
+        const id: AdId = this.parseAdId(token.initializerList);
         let command: IDBCommand = new FindAdByIdDBCommand(id);
         return command;
     }

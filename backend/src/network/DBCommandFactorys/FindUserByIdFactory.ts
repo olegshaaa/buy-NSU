@@ -3,6 +3,7 @@ import { FindUserByIdDBCommand } from "../DBCommands/FindUserByIdDBCommand";
 import { RawHttpObject } from "../RawHttpObject";
 import { UserId } from "../../objects/UserId";
 import { IDBCommand } from "../DBCommands/IDBCommand";
+import { DBCommandToken } from "../DBCommandToken";
 
 // Структура запроса на получение человечка:
 /**
@@ -16,11 +17,8 @@ import { IDBCommand } from "../DBCommands/IDBCommand";
  */
 
 export class FindUserByIdFactory extends ICommandFactory {
-    private parseUserId(rawHttp: RawHttpObject): UserId {
-        if (rawHttp.method != "GET" || rawHttp.headers['X-Command-Name'] != 'Fing-User-By-Id') {
-            throw new Error("FindUserByIdFactory::createCommand - incorrect method");
-        }
-        const stringfiedValue = rawHttp.headers['X-User-Id'];
+    private parseUserId(initList: any): UserId {
+        const stringfiedValue = initList['X-User-Id'];
         if (stringfiedValue) {
             const parsedValue = Number(stringfiedValue);
             if (!isNaN(parsedValue)) {
@@ -30,8 +28,14 @@ export class FindUserByIdFactory extends ICommandFactory {
         throw new Error("FindUserByIdFactory::createCommand - HTTP header X-User-Id must be valid number");
     }
 
-    public createCommand(rawHttp: RawHttpObject): IDBCommand {
+    public async createCommand(rawHttp: RawHttpObject): Promise<IDBCommand> {
         const id: UserId = this.parseUserId(rawHttp);
+        let command: IDBCommand = new FindUserByIdDBCommand(id);
+        return command;
+    }
+
+    public async create(token: DBCommandToken): Promise<IDBCommand> {
+        const id: UserId = this.parseUserId(token.initializerList);
         let command: IDBCommand = new FindUserByIdDBCommand(id);
         return command;
     }

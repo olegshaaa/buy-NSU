@@ -1,0 +1,21 @@
+import { CommandName, DBCommandToken } from "./DBCommandToken";
+import { RawHttpObject } from "./RawHttpObject";
+
+// RawHttpObject
+/**
+ * Виды запросов:
+ * POST, GET, DELETE
+ * 1) POST: В headers только 'X-Command-Name', и в body лежат уже параметры для фабрик
+ * 2) GET: Только headers может быть 'X-Username', 'X-Ad-Id', 'X-User-Id'
+ * 3) DELETE: Только headers может быть 'X-User-Id', 'X-Ad-Id'
+ */
+
+export class DBCommandTokenFactory {
+    public static create(rawHttp: RawHttpObject): DBCommandToken {
+        const name = rawHttp.headers['X-Command-Name'] as CommandName;
+        if (rawHttp.body) {
+            return new DBCommandToken(name, rawHttp.body);
+        }
+        return new DBCommandToken(name, null);
+    }
+}

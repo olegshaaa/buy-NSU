@@ -12,22 +12,22 @@ export class ConsoleLogger extends ILogger {
 
     
     public debug(message: string, ...args: any[]): void {
-        if(false) { return; }
+        if(this.logLevel >= LogLevel.DEBUG) { return; }
         console.log(getTime() + ' [DEBUG] ' + message, ...args);
     }
-
+    
     public info(message: string, ...args: any[]): void {
-        if(false) { return; }
+        if(this.logLevel >= LogLevel.INFO) { return; }
         console.log(getTime() + ' [INFO] ' + message, ...args);
     }
-
+    
     public warn(message: string, ...args: any[]): void {
-        if(false) { return; }
+        if(this.logLevel >= LogLevel.WARNING) { return; }
         console.log(getTime() + ' [WARNING] ' + message, ...args);
     }
-
+    
     public error(message: string, error?: Error | unknown): void {
-        if(false) { return; }
+        if(this.logLevel >= LogLevel.ERROR) { return; }
         console.log(getTime() + ' [ERROR] ' + message, Error);
     }
 

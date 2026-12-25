@@ -1,4 +1,4 @@
-import type { Condition, Listing } from '../data/types'
+import type { Listing } from '../data/objects'
 
 export const formatPrice = (n: number): string =>
   n === 0 ? 'Бесплатно' : `${new Intl.NumberFormat('ru-RU').format(n)} ₽`
@@ -23,11 +23,6 @@ export function plural(n: number, forms: [string, string, string]): string {
   if (b === 1) return forms[0]
   return forms[2]
 }
-
-export const discountPercent = (l: { price: number; oldPrice?: number }): number =>
-  l.oldPrice ? Math.round((1 - l.price / l.oldPrice) * 100) : 0
-
-export const conditionLabel: Record<Condition, string> = { new: 'Новое', 'like-new': 'Как новое', used: 'Б/у' }
 
 export function statusMeta(l: Listing): { text: string; color: string } {
   if (l.status === 'sold') return { text: `Продано · ${timeAgo(l.soldAt ?? l.createdAt)}`, color: 'var(--blue-600)' }

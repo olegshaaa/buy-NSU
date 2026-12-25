@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import Icon from './Icon.vue'
 import { dismissToast, store } from '../store/marketplace.ts'
-import type { Toast } from '../data/types.ts'
+import type { Toast } from '../data/objects/index.ts'
 
 function act(t: Toast) { t.onAction?.(); dismissToast(t.id) }
 </script>

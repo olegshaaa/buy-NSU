@@ -16,15 +16,31 @@ export class DateUtils {
     }
     
     public static getFormatted(date: Date): string {
+        return this.getFormattedDay(date) + ' ' + this.getFormattedTime(date);
+    }
+    
+    public static getFormattedDay(date: Date): string {
         const day = DateUtils.padZero(date.getDate());
         const month = DateUtils.padZero(date.getMonth() + 1);
         const year = date.getFullYear();
         
+        return `${day}.${month}.${year}`;
+    }
+
+    public static getFormattedNowDay(): string {
+        return this.getFormattedDay(new Date());
+    }
+
+    public static getFormattedTime(date: Date): string {
         const hours = DateUtils.padZero(date.getHours());
         const minutes = DateUtils.padZero(date.getMinutes());
         const seconds = DateUtils.padZero(date.getSeconds());
     
-        return `${day}.${month}.${year} ${hours}:${minutes}:${seconds}`;
+        return `${hours}:${minutes}:${seconds}`;
+    }
+
+    public static getFormattedNowTime(): string {
+        return this.getFormattedTime(new Date());
     }
     
     public static parseFormatted(formattedDate: string): Date {

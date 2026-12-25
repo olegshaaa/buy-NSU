@@ -9,7 +9,7 @@ import ConfirmDialog from '../components/ConfirmDialog.vue'
 import RulesContent from '../components/RulesContent.vue'
 import { logout, myListings, soldCount, store, toast, updateUser } from '../store/marketplace'
 import { plural, statusMeta } from '../utils/format'
-import type { Listing, ListingStatus } from '../data/types'
+import type { Listing, ListingStatus } from '../data/objects/index.ts'
 
 const router = useRouter()
 const TABS: { key: ListingStatus; label: string }[] = [

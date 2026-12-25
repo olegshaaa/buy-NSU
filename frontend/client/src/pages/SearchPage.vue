@@ -1,38 +1,30 @@
 <script setup lang="ts">
-// Порядок по референсу: поиск → hero → категории → фильтры → сетка 4 колонки
+// Поиск без категорий и состояния: строка, hero, быстрые фильтры, сетка
 import { computed, reactive, ref } from 'vue'
 import Icon from '../components/Icon.vue'
 import ProductCard from '../components/ProductCard.vue'
 import EmptyState from '../components/EmptyState.vue'
 import BottomSheet from '../components/BottomSheet.vue'
 import { activeListings } from '../store/marketplace'
-import { CATEGORIES } from '../data/mock'
-import { conditionLabel, plural } from '../utils/format'
-import type { CategoryId, Condition } from '../data/types'
+import { plural } from '../utils/format'
 
 type SortKey = 'new' | 'cheap' | 'expensive' | 'popular'
-const CONDITIONS: Condition[] = ['new', 'like-new', 'used']
 const q = ref('')
-const category = ref<CategoryId | null>(null)
-const nearby = ref(false)
 const freeOnly = ref(false)
 const sheetOpen = ref(false)
-const filters = reactive({ min: '', max: '', conditions: [] as Condition[], sort: 'new' as SortKey })
+const filters = reactive({ min: '', max: '', sort: 'new' as SortKey })
 
 const filterCount = computed(() =>
-  (filters.min ? 1 : 0) + (filters.max ? 1 : 0) + (filters.conditions.length ? 1 : 0) + (filters.sort !== 'new' ? 1 : 0))
-const hasFilters = computed(() => !!q.value || category.value !== null || nearby.value || freeOnly.value || filterCount.value > 0)
+  (filters.min ? 1 : 0) + (filters.max ? 1 : 0) + (filters.sort !== 'new' ? 1 : 0))
+const hasFilters = computed(() => !!q.value || freeOnly.value || filterCount.value > 0)
 
 const results = computed(() => {
   let list = activeListings.value
   const query = q.value.trim().toLowerCase()
-  if (query) list = list.filter(l => `${l.title} ${l.description} ${l.subcategory}`.toLowerCase().includes(query))
-  if (category.value) list = list.filter(l => l.category === category.value)
-  if (nearby.value) list = list.filter(l => l.location.includes('Общежитие'))
+  if (query) list = list.filter(l => `${l.title} ${l.description}`.toLowerCase().includes(query))
   if (freeOnly.value) list = list.filter(l => l.price === 0)
   if (filters.min) list = list.filter(l => l.price >= Number(filters.min))
   if (filters.max) list = list.filter(l => l.price <= Number(filters.max))
-  if (filters.conditions.length) list = list.filter(l => filters.conditions.includes(l.condition))
   const sorted = [...list]
   if (filters.sort === 'cheap') sorted.sort((a, b) => a.price - b.price)
   else if (filters.sort === 'expensive') sorted.sort((a, b) => b.price - a.price)
@@ -41,14 +33,8 @@ const results = computed(() => {
   return sorted
 })
 
-function toggleCategory(id: CategoryId) { category.value = category.value === id ? null : id }
-function toggleCondition(c: Condition) {
-  const i = filters.conditions.indexOf(c)
-  if (i > -1) filters.conditions.splice(i, 1)
-  else filters.conditions.push(c)
-}
-function resetFilters() { filters.min = ''; filters.max = ''; filters.conditions = []; filters.sort = 'new' }
-function resetAll() { q.value = ''; category.value = null; nearby.value = false; freeOnly.value = false; resetFilters() }
+function resetFilters() { filters.min = ''; filters.max = ''; filters.sort = 'new' }
+function resetAll() { q.value = ''; freeOnly.value = false; resetFilters() }
 const sanitizePrice = (v: string) => v.replace(/\D/g, '').slice(0, 7)
 </script>
 
@@ -66,22 +52,12 @@ const sanitizePrice = (v: string) => v.replace(/\D/g, '').slice(0, 7)
       <Icon name="logo" :size="72" class="hero-star" />
     </section>
 
-    <div class="grid grid-cols-4 gap-2.5 rise-in" style="animation-delay: 90ms">
-      <button v-for="c in CATEGORIES" :key="c.id" class="cat-card" :class="{ on: category === c.id }"
-        :aria-pressed="category === c.id" @click="toggleCategory(c.id)">
-        <span class="cat-ico"><Icon :name="c.icon" :size="19" /></span>
-        {{ c.label }}
-      </button>
-    </div>
-
-    <div class="h-scroll rise-in" style="animation-delay: 130ms">
+    <div class="h-scroll rise-in" style="animation-delay: 90ms">
       <button class="chip" :class="{ on: filterCount > 0 }" @click="sheetOpen = true">
         <Icon name="sliders" :size="14" /> Фильтры
         <span v-if="filterCount > 0" class="cnt">{{ filterCount }}</span>
       </button>
-      <button class="chip" :class="{ on: nearby }" :aria-pressed="nearby" @click="nearby = !nearby"><Icon name="pin" :size="14" /> Рядом</button>
       <button class="chip" :class="{ on: freeOnly }" :aria-pressed="freeOnly" @click="freeOnly = !freeOnly"><Icon name="tag" :size="14" /> Бесплатно</button>
-      <button class="chip" aria-label="Все фильтры" @click="sheetOpen = true"><Icon name="arrow-right" :size="14" /></button>
     </div>
 
     <section>
@@ -105,12 +81,6 @@ const sanitizePrice = (v: string) => v.replace(/\D/g, '').slice(0, 7)
           <div class="grid grid-cols-2 gap-2">
             <input v-model="filters.min" class="input" inputmode="numeric" placeholder="От 0" aria-label="Цена от" @input="filters.min = sanitizePrice(filters.min)" />
             <input v-model="filters.max" class="input" inputmode="numeric" placeholder="До 100 000" aria-label="Цена до" @input="filters.max = sanitizePrice(filters.max)" />
-          </div>
-        </div>
-        <div>
-          <span class="label">Состояние</span>
-          <div class="flex flex-wrap gap-2">
-            <button v-for="c in CONDITIONS" :key="c" class="chip" :class="{ on: filters.conditions.includes(c) }" @click="toggleCondition(c)">{{ conditionLabel[c] }}</button>
           </div>
         </div>
         <div>

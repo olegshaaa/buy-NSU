@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+/*<<<<<<< HEAD
 import { DateUtils } from '../utils/DateUtils.js';
 import { ILogger, LogLevel } from './ILogger.js';
 import * as fs from 'fs';
@@ -67,7 +67,8 @@ export class FileLogger extends ILogger {
             this.writeStream = null;
         }
     }
-=======
+}
+=======*/
 import { DateUtils } from "../utils/DateUtils";
 import { ILogger, LogLevel } from "./ILogger";
 
@@ -120,5 +121,5 @@ export class FileLogger extends ILogger {
         this.stream.write(getTime() + ' [ERROR] ' + message + '\n');
     }
 
->>>>>>> main
+//>>>>>>> main
 }

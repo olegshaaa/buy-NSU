@@ -6,7 +6,7 @@ import { HttpParser } from "./HttpParser";
 import { ICommandFactory } from "./DBCommandFactorys/ICommandFactory";
 import { RawHttpObject } from "./RawHttpObject";
 import { IDBCommand } from "./DBCommands/IDBCommand";
-import { ICommandResult } from "./DBCommands/ICommandResult";
+import { DBCommandResult } from "./DBCommands/ICommandResult";
 import { DBCommandTokenFactory } from "./DBCommandTokenFactory";
 
 
@@ -43,7 +43,7 @@ class RequestPipeline {
         //const result: ICommandResult = cmd.execute();
 
         
-        const result: ICommandResult;
+        const result: DBCommandResult;
         HttpResponseCreater.writeResponse(res, result);
     }
 }

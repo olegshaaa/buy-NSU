@@ -1,11 +1,13 @@
 export enum CommandName {
-    FindUserById = "Find-User-By-Id",
-    FindUserByUsername = "Find-User-By-Username",
-    FindAdById = "Find-Ad-By-Id",
-    CreateAd = "Create-Ad",
-    CreateUser = "Create-User",
-    CreateUserWithAutoId = "Create-User-With-Auto-Id",
-    CreateAdWithAutoId = "Create-Ad-With-Auto-Id",
+    FindUserById = "X-Find-User-By-Id",
+    FindUserByUsername = "X-Find-User-By-Username",
+    FindAdById = "X-Find-Ad-By-Id",
+    CreateAd = "X-Create-Ad",
+    CreateUser = "X-Create-User",
+    CreateUserWithAutoId = "X-Create-User-With-Auto-Id",
+    CreateAdWithAutoId = "X-Create-Ad-With-Auto-Id",
+    DeleteAd = "X-Delete-Ad",
+    DeleteUser = "X-Delete-User",
 }
 
 export class DBCommandToken {

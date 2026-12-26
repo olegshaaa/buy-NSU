@@ -25,5 +25,4 @@ export class FindUserByIdDBCommand extends IDBCommand {
 
         return this.user;
     }
-
 }

@@ -1,9 +1,9 @@
 import { ConsoleLogger } from "./ConsoleLogger";
-<<<<<<< HEAD
+//<<<<<<< HEAD
 import { FileLogger } from './FileLogger';
-=======
+//=======
 import { DualLogger } from "./DualLogger";
->>>>>>> main
+//>>>>>>> main
 import { ILogger, LogLevel } from "./ILogger";
 
 // export const LOGGER: ILogger = new ConsoleLogger(LogLevel.INFO);

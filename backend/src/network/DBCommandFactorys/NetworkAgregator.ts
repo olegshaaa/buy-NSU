@@ -3,6 +3,8 @@
 // Ключ - название команды
 // значение: ссылка ICommandFactory
 
+// Как сделать наиболее гибкую систему для
+
 import { IDBCommand } from "../DBCommands/IDBCommand";
 import { DBCommandToken, CommandName } from "../DBCommandToken";
 import { ICommandFactory } from "./ICommandFactory";

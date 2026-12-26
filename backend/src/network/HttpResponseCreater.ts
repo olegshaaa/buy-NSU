@@ -1,8 +1,8 @@
 import { ServerResponse } from "node:http";
-import { ICommandResult } from "./DBCommands/ICommandResult";
+import { DBCommandResult } from "./DBCommands/ICommandResult";
 
 export class HttpResponseCreater {
-    public static writeResponse(res: ServerResponse, commandResult: ICommandResult): void {
+    public static writeResponse(res: ServerResponse, commandResult: DBCommandResult): void {
         const headers = {
             'Content-Type': 'application/json; charset=utf-8',
             ...commandResult.headers

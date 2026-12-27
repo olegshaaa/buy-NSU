@@ -29,26 +29,6 @@ async function basics() {
     LOGGER.warn('Testing WARN message');
     LOGGER.error('Testing ERROR message');
 
-    const x: Record<CommandName, ICommandFactory> = {
-        [CommandName.FindUserById]: new FindUserByIdFactory(),
-        [CommandName.FindAdById]: new FindAdByIdFactory(),
-        [CommandName.FindUserByUsername]: new FindUserByUsernameFactory(),
-        [CommandName.CreateAd]: new CreateAdFactory(),
-        [CommandName.CreateAdWithAutoId]: new CreateAdWithAutoIdFactory(),
-        [CommandName.CreateUser]: new CreateUserFactory(),
-        [CommandName.CreateUserWithAutoId]: new CreateUserWithAutoIdFactory(),
-        [CommandName.DeleteAd]: new DeleteAdFactory(),
-        [CommandName.DeleteUser]: new DeleteUserFactory()
-    };
-
-    const token = new DBCommandToken(CommandName.FindUserById, {"X-User-Id": "1234"});
-    const fact = x[token.commandName];
-    const command = await fact.create(token);
-    
-    const resultingSystem = new DBCommandResultCreater();
-    const result: DBCommandResult = await resultingSystem.launchAndGetResult(command, token.commandName);
-    console.log(result.statusCode, "\n", result.body);
-    
 }
 
 basics();

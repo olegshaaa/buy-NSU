@@ -1,5 +1,5 @@
 import { ServerResponse } from "node:http";
-import { DBCommandResult } from "./DBCommands/ICommandResult";
+import { DBCommandResult } from "./DBCommands/DBCommandResult";
 
 export class HttpResponseCreater {
     public static writeResponse(res: ServerResponse, commandResult: DBCommandResult): void {

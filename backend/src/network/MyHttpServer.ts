@@ -6,11 +6,12 @@ import { HttpParser } from "./HttpParser";
 import { ICommandFactory } from "./DBCommandFactorys/ICommandFactory";
 import { RawHttpObject } from "./RawHttpObject";
 import { IDBCommand } from "./DBCommands/IDBCommand";
-import { DBCommandResult } from "./DBCommands/ICommandResult";
+import { DBCommandResult } from "./DBCommands/DBCommandResult";
 import { DBCommandTokenFactory } from "./DBCommandTokenFactory";
+import { DBCommandResultCreater } from "./DBCommands/DBCommandResultCreater";
 
 
-class ServerConfig {
+export class ServerConfig {
     public port: number;
     public host: string | null;
     public constructor(port: number, host: string | undefined) {
@@ -19,36 +20,40 @@ class ServerConfig {
     }
 }
 
-class RequestPipeline {
+export class RequestPipeline {
     private aggregator: NetworkAggregator;
+    private commandProcesser: DBCommandResultCreater;
 
     constructor(
-        aggregator: NetworkAggregator
+        aggregator: NetworkAggregator,
+        commandProcesser: DBCommandResultCreater
     ) {
         this.aggregator = aggregator;
+        this.commandProcesser = commandProcesser;
     }
 
     public async process(req: IncomingMessage, res: ServerResponse): Promise<void> {
+        try{
         const rawHttp: RawHttpObject = await HttpParser.parse(req);
         const token = DBCommandTokenFactory.create(rawHttp);
         const cmdName = rawHttp.headers['X-Command-Name'];
         if (cmdName === undefined || cmdName instanceof Array) {
-            //TODO бросить Responce с плохим кодом (400, 403, 404)
-            throw new Error("RequestPipline::process - Incorrect Http Request, missed 'X-Command-Name'");
-
+            const errorResult = DBCommandResult.error("Pipeline::process - undefined command name");
+            HttpResponseCreater.writeResponse(res, errorResult);
         }
         // const factory: ICommandFactory = this.aggregator.getHandler(cmdName);
         // const cmd: IDBCommand = await factory.createCommand(rawHttp);
         const command = await this.aggregator.createCommand(token);
-        //const result: ICommandResult = cmd.execute();
-
-        
-        const result: DBCommandResult;
+        const result = await this.commandProcesser.launchAndGetResult(command, token.commandName);
         HttpResponseCreater.writeResponse(res, result);
+    } catch (error) {
+        const errorResult = DBCommandResult.error(String(error));
+        HttpResponseCreater.writeResponse(res, errorResult);
+    }
     }
 }
 
-class MyHttpServer {
+export class MyHttpServer {
     private server: Server | null = null;
     private pipeline: RequestPipeline;
     private config: ServerConfig;
@@ -71,7 +76,7 @@ class MyHttpServer {
         });
 
         this.server.on('error', (error: Error) => {
-            //TODO обработка ошибок на уровне сервера
+            throw new Error("MyHttpServer::start - server crash");
         });
 
         const host = this.config.host || '0.0.0.0';
@@ -122,5 +127,3 @@ class MyHttpServer {
         return address.port;
     }
 }
-
-

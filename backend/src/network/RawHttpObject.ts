@@ -3,14 +3,14 @@ export class RawHttpObject {
     public url: string;
     public headers: Record<string, string | string[]>;
     public body: any;
-    public query: Record<string, string>;
+    public query: Record<string, string> | null;
 
     public constructor (
         method: string,
         url: string,
         headers: Record<string, string| string[]>,
         body: any,
-        query: Record<string, string>
+        query: Record<string, string> | null
     ) {
         this.method = method;
         this.url = url;

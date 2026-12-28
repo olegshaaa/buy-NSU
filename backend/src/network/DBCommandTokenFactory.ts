@@ -1,3 +1,4 @@
+import { LOGGER } from "../logger";
 import { CommandName, DBCommandToken } from "./DBCommandToken";
 import { RawHttpObject } from "./RawHttpObject";
 
@@ -19,13 +20,13 @@ export class DBCommandTokenFactory {
             return new DBCommandToken(name, rawHttp.body);
         }
         if (rawHttp.headers['X-Username']) {
-            return new DBCommandToken(name, rawHttp.headers['X-Username']);
+            return new DBCommandToken(name, {'X-Username': rawHttp.headers['X-Username']});
         }
         if (rawHttp.headers['X-Ad-Id']) {
-            return new DBCommandToken(name, rawHttp.headers['X-Ad-Id']);
+            return new DBCommandToken(name, {'X-Ad-Id': rawHttp.headers['X-Ad-Id']});
         }
         if (rawHttp.headers['X-User-Id']) {
-            return new DBCommandToken(name, rawHttp.headers['X-User-Id']);
+            return new DBCommandToken(name, {'X-User-Id': rawHttp.headers['X-User-Id']});
         }
         throw new Error('DBCommandTokenFactory::create - invalid RawHttpobject was getted');
     }

@@ -2,5 +2,6 @@ export enum ImageFormat{
     JPG = 'jpg',
     PNG = 'png',
     GIF = 'gif',
-    WEBP = 'webp'
+    WEBP = 'webp',
+    SVG = 'svg'
 };

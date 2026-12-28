@@ -3,9 +3,7 @@ import { IncomingMessage, ServerResponse } from "node:http";
 import { NetworkAggregator } from "./DBCommandFactorys/NetworkAgregator";
 import { HttpResponseCreater } from "./HttpResponseCreater";
 import { HttpParser } from "./HttpParser";
-import { ICommandFactory } from "./DBCommandFactorys/ICommandFactory";
 import { RawHttpObject } from "./RawHttpObject";
-import { IDBCommand } from "./DBCommands/IDBCommand";
 import { DBCommandResult } from "./DBCommands/DBCommandResult";
 import { DBCommandTokenFactory } from "./DBCommandTokenFactory";
 import { DBCommandResultCreater } from "./DBCommands/DBCommandResultCreater";
@@ -35,6 +33,9 @@ export class RequestPipeline {
     public async process(req: IncomingMessage, res: ServerResponse): Promise<void> {
         try{
         const rawHttp: RawHttpObject = await HttpParser.parse(req);
+        console.log(rawHttp.method);
+        console.log(rawHttp.headers);
+        console.log(rawHttp.body);
         const token = DBCommandTokenFactory.create(rawHttp);
         const cmdName = rawHttp.headers['X-Command-Name'];
         if (cmdName === undefined || cmdName instanceof Array) {
@@ -84,6 +85,7 @@ export class MyHttpServer {
         return new Promise((resolve, reject) => {
             this.server!.listen(this.config.port, host, () => {
                 //TODO В логи инфо о старте сервера
+                
                 resolve();
             });
 

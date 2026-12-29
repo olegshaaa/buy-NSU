@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Десктопный каркас: фиксированная шапка + широкий контейнер
+// Десктопный каркас
 import { watch } from 'vue'
 import { useRoute } from 'vue-router'
 import AppHeader from './components/AppHeader.vue'

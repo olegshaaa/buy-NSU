@@ -16,7 +16,6 @@ export class MapUtils {
   public static mapUserProfile(u: UserDto): UserProfile {
     return {
       name: u.username,
-      about: u.about ?? '',
       email: u.contacts.email ?? '',
       avatar: u.avatarUrl ?? '',
       rating: u.rating ?? 0,

@@ -100,14 +100,11 @@ async function share() {
           <section class="card rise-in flex items-center gap-3 p-3.5" style="animation-delay: 140ms">
             <div class="h-11 w-11 shrink-0 overflow-hidden rounded-full"><SmartImage :src="seller!.avatar" :alt="seller!.name" icon="user" /></div>
             <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-1.5">
-                <span class="truncate text-[14px] font-semibold">{{ mine ? 'Вы продаёте эту вещь' : seller!.name }}</span>
-                <Icon name="check-badge" :size="14" style="color: var(--green-600)" />
-              </div>
+              <div class="truncate text-[14px] font-semibold">{{ mine ? 'Вы продаёте эту вещь' : seller!.name }}</div>
               <div class="text-muted mt-0.5 flex items-center gap-1 text-[11.5px]">
                 <Icon name="star" :size="12" filled style="color: var(--amber-500)" />
                 {{ seller!.rating.toFixed(1).replace('.', ',') }}
-                <span>· {{ seller!.deals }} {{ plural(seller!.deals, ['сделка', 'сделки', 'сделок']) }} · НГУ</span>
+                <span>· {{ seller!.deals }} {{ plural(seller!.deals, ['сделка', 'сделки', 'сделок']) }}</span>
               </div>
             </div>
           </section>
@@ -124,7 +121,7 @@ async function share() {
                 <button class="icon-btn icon-btn-sm" aria-label="Скопировать контакт" @click="copyContact(row)"><Icon name="copy" :size="15" /></button>
               </div>
             </div>
-            <p class="hint px-4 pb-4 pt-2">Договаривайся о встрече в кампусе — предоплат не просим.</p>
+            <p class="hint px-4 pb-4 pt-2">Договаривайся о встрече</p>
           </section>
 
           <div class="rise-in flex gap-2" style="animation-delay: 180ms">

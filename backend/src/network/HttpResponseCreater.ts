@@ -4,7 +4,7 @@ import { DBCommandResult } from "./DBCommands/DBCommandResult";
 export class HttpResponseCreater {
     public static writeResponse(res: ServerResponse, commandResult: DBCommandResult): void {
         const headers = {
-            'Content-Type': 'application/json; charset=utf-8',
+            'Content-Type': 'application/json',
             ...commandResult.headers
         };
 

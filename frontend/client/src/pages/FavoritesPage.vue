@@ -48,10 +48,10 @@ const authorOf = (sellerId: string, name: string) => sellerId === 'me' ? 'Аня
 
       <div class="card rise-in flex items-start gap-3 p-4" style="background: var(--green-50); border-color: var(--green-100)">
         <span class="set-ico" style="width: 34px; height: 34px; background: var(--green-100); color: var(--green-700)"><Icon name="message" :size="16" /></span>
-        <p class="text-muted text-[12.5px] leading-relaxed">Понравилась вещь? Контакты продавца есть в объявлении — напиши ему и договорись о встрече в кампусе.</p>
+        <p class="text-muted text-[12.5px] leading-relaxed">Понравилась вещь? Контакты продавца есть в объявлении - напиши ему и договорись о встрече в кампусе.</p>
       </div>
     </template>
 
-    <EmptyState v-else icon="heart" title="Пока пусто" text="Нажимай на сердечко у понравившихся вещей — они появятся здесь." action-label="Смотреть объявления" @action="router.push('/')" />
+    <EmptyState v-else icon="heart" title="Пока пусто" text="Нажимай на сердечко у понравившихся вещей - они появятся здесь." action-label="Смотреть объявления" @action="router.push('/')" />
   </div>
 </template>

@@ -56,9 +56,9 @@ function addDemoPhotos() {
 
 function validateField(key: string): boolean {
   let msg = ''
-  if (key === 'title' && form.title.trim().length < 4) msg = 'Минимум 4 символа — что продаёшь?'
-  if (key === 'price' && form.price === '') msg = 'Укажи цену (0 — если отдаёшь даром)'
-  if (key === 'description' && form.description.trim().length < 20) msg = 'Хотя бы 20 символов — так доверяют больше'
+  if (key === 'title' && form.title.trim().length < 4) msg = 'Минимум 4 символа - что продаёшь?'
+  if (key === 'price' && form.price === '') msg = 'Укажи цену (0 - если отдаёшь даром)'
+  if (key === 'description' && form.description.trim().length < 20) msg = 'Хотя бы 20 символов - так доверяют больше'
   if (msg) errors[key] = msg
   else delete errors[key]
   return !msg
@@ -84,15 +84,15 @@ function publish() {
     router.push(`/listings/${editing.value.id}`)
   } else {
     const id = addListing(buildPayload('active'))
-    toast('Объявление опубликовано — уже в поиске', { icon: 'sparkles' })
+    toast('Объявление опубликовано', { icon: 'sparkles' })
     router.push(`/listings/${id}`)
   }
 }
 function saveDraft() {
-  if (form.title.trim().length < 1) { errors.title = 'Хотя бы название — чтобы не потерять'; return }
+  if (form.title.trim().length < 1) { errors.title = 'Хотя бы название, чтобы не потерять'; return }
   if (editing.value) { updateListing(editing.value.id, buildPayload('draft')); toast('Черновик обновлён', { icon: 'archive' }) }
   else { addListing(buildPayload('draft')); toast('Черновик сохранён', { icon: 'archive' }) }
-  router.push('/my-listings')
+  router.push('/my-listings?tab=draft')
 }
 </script>
 

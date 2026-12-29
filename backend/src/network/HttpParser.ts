@@ -7,10 +7,21 @@ export class HttpParser {
         const headers: Record<string, string | string[]> = {};
 
         for (const [key, value] of Object.entries(req.headers)) {
+            
             if (value == undefined) { 
                 continue;
             }
             headers[key] = value;
+
+            if (key.startsWith('x-')) {
+                const parts = key.split('-');
+                const normalizedKey = parts.map(part => 
+                    part.charAt(0).toUpperCase() + part.slice(1)
+                ).join('-');
+                headers[normalizedKey] = value;
+            } else {
+                headers[key] = value;
+            }
         }
         return headers
     }
@@ -64,7 +75,7 @@ export class HttpParser {
 
         let body: any = null;
         if (methodUpper === 'POST' || methodUpper === 'PUT') {
-            await HttpParser.parseBody(req);
+            body = await HttpParser.parseBody(req);
         }
 
         return new RawHttpObject(

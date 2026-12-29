@@ -49,18 +49,31 @@ export class DBCommandResultCreater {
     }
     }
 
-    public static async findAdByIdResult(command: FindAdByIdDBCommand): Promise<DBCommandResult> {
+    private static async findAdByIdResult(command: FindAdByIdDBCommand): Promise<DBCommandResult> {
         try {
             await command.execute();
             const ad = await command.getFoundedAd();
             
             if (ad !== null) {
+                const imagesUrls: string[] = [];
+                const allImages = ad.imagesUrl.getAll();
+                
+                if (allImages) {
+                    for (let i = 0; i < allImages.length; i++) {
+                        const image = allImages[i];
+                        if (image) {
+                            imagesUrls.push(image.toString());
+                        }
+                    }
+                }
+
                 const body = {
                     'X-Title': ad.title.toString(),
                     'X-Ad-Id': ad.id.toString(),
                     'X-Owner-Id': ad.owner.toString(),
                     'X-Price': ad.price.toString(),
-                    // Добавить работу с URLS
+                    'X-Description': ad.description?.toString(),
+                    'X-Images-Urls': imagesUrls
                 };
                 return DBCommandResult.success(body);
             } else {
@@ -173,7 +186,7 @@ export class DBCommandResultCreater {
             const stringfiedId = command.getCreatedId().toString();
             return DBCommandResult.success({
                 'X-Status': 'Created',
-                'X-Ad-Id': stringfiedId
+                'X-User-Id': stringfiedId
             });
         } catch (error) {
             return DBCommandResult.error(String(error), 500);

@@ -37,7 +37,7 @@ const sellers: Record<string, Seller> = {
 }
 
 export const seedUser: UserProfile = {
-  name: 'Аня Смирнова', about: 'Студентка НГУ', email: 'a.smirnova@g.nsu.ru',
+  name: 'Аня Смирнова', email: 'a.smirnova@g.nsu.ru',
   avatar: PHOTOS.avatar, rating: 4.2, reviews: 8, vk: 'anya.smirnova', tg: '@anya_nsu',
 }
 

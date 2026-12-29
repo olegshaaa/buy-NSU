@@ -59,7 +59,7 @@ img { display: block; }
 .avatar-btn:hover { border-color: var(--green-500); }
 .avatar-btn.active { border-color: var(--green-600); box-shadow: 0 0 0 3px var(--green-100); }
 
-/* Кнопки / чипсы / карточки */
+/* Кнопки / карточки */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-family: var(--font-disp); border-radius: 14px; padding: 12px 18px; font-size: 14.5px; transition: transform .15s, box-shadow .2s, background .2s, filter .2s; user-select: none; white-space: nowrap; }
 .btn:active { transform: scale(.97); }
 .btn:disabled { opacity: .5; pointer-events: none; }
@@ -110,7 +110,7 @@ img { display: block; }
 .heart-btn.pop { animation: heart-pop .35s cubic-bezier(.3,1.6,.5,1); }
 @keyframes heart-pop { 0% { transform: scale(.7); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
 
-/* Сетка товаров - всегда 4 колонки */
+/* Сетка товаров в 4 колонки */
 .product-grid { display: grid; gap: 16px; grid-template-columns: repeat(4, 1fr); }
 .product-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-card); overflow: hidden; cursor: pointer; transition: transform .2s, box-shadow .25s; }
 .product-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-pop); }
@@ -155,6 +155,8 @@ img { display: block; }
 
 .pill-tabs { position: relative; display: grid; background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 4px; box-shadow: var(--shadow-card); }
 .pill-tabs.two { grid-template-columns: repeat(2, 1fr); max-width: 340px; }
+.pill-tabs.three { grid-template-columns: repeat(3, 1fr); max-width: 460px; }
+.pill-tabs.three .pill-tabs-thumb { width: calc((100% - 8px) / 3); }
 .pill-tabs-thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; background: var(--green-600); border-radius: 99px; transition: transform .3s cubic-bezier(.4,0,.2,1); box-shadow: 0 6px 14px -6px rgba(46,125,70,.6); }
 .pill-tabs.two .pill-tabs-thumb { width: calc((100% - 8px) / 2); }
 .pill-tab { position: relative; z-index: 1; padding: 8px 4px; border-radius: 99px; font-size: 12.5px; font-weight: 700; color: var(--muted); transition: color .25s; }
@@ -240,7 +242,7 @@ img { display: block; }
 .toast-enter-from { opacity: 0; transform: translateY(14px) scale(.96); }
 .toast-leave-to { opacity: 0; transform: translateY(6px) scale(.97); }
 
-.login-gate { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 24px; background: linear-gradient(160deg, #1d5c33, #123a20 70%, #0e2c18); color: #fff; overflow:  hidden; }
+.login-gate { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 24px; background: linear-gradient(160deg, #1d5c33, #123a20 70%, #0e2c18); color: #fff; overflow: hidden; }
 .login-card { width: min(400px, 100%); padding: 24px; color: var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {

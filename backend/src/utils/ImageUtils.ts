@@ -7,6 +7,7 @@ export class ImageUtils {
         else if( path.endsWith('.png') )    { return ImageFormat.PNG; }
         else if( path.endsWith('.gif') )    { return ImageFormat.GIF; }
         else if( path.endsWith('.webp') )   { return ImageFormat.WEBP; }
+        else if( path.endsWith('.svg') )    { return ImageFormat.SVG; }
     
         throw new Error(`determineImageFormat: Неизвестный формат картинки: ${path}`);
     }

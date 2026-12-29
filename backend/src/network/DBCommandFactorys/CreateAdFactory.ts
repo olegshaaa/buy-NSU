@@ -87,13 +87,18 @@ export class CreateAdFactory extends ICommandFactory {
         const description = parseOptionalField(initializerList['X-Description'], (v) => new AdDescription(v));
         const imagesUrl = initializerList['X-Images-Urls'];
         let urls = new LimitedArray<Image>(10);
-        if( imagesUrl !== undefined) {
-            let cntr = 0;
-            imagesUrl.array.forEach((element: string) => {
-                cntr += 1;
-                if (cntr < 10) {
-                    urls.push(new Image(element));
+        if (imagesUrl !== undefined) {
+            if (!Array.isArray(imagesUrl)) {
+                throw new Error("CreateAdFactory::createCommand - 'X-Images-Urls' must be an array");
+            }
+            
+            const limitedUrls = imagesUrl.slice(0, 10);
+            
+            limitedUrls.forEach((url: any) => {
+                if (typeof url !== 'string' || url.trim() === '') {
+                    throw new Error("CreateAdFactory::createCommand - Each element in 'X-Images-Urls' must be a non-empty string");
                 }
+                urls.push(new Image(url));
             });
         }
 
